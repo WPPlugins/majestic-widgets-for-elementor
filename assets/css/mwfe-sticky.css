@@ -1,0 +1,106 @@
+/* Majestic Widgets — Sticky Add to Cart bar.
+   Loaded only on pages using the widget (Elementor style dependency). */
+
+.mwfe-sticky-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	z-index: 9990;
+	background: #fff;
+	box-shadow: 0 -6px 24px rgba(15, 15, 35, .14);
+	transition: transform .32s ease, opacity .32s ease, visibility .32s;
+}
+.mwfe-sticky-bottom { bottom: 0; }
+.mwfe-sticky-top { top: 0; box-shadow: 0 6px 24px rgba(15, 15, 35, .14); }
+
+/* Initial (pre-JS / hidden) state */
+.mwfe-sticky-init { visibility: hidden; opacity: 0; }
+.mwfe-sticky-bottom.mwfe-sticky-init { transform: translateY(110%); }
+.mwfe-sticky-top.mwfe-sticky-init { transform: translateY(-110%); }
+.mwfe-sticky-bar.mwfe-sticky-visible { visibility: visible; opacity: 1; transform: translateY(0); }
+.mwfe-sticky-bar.mwfe-sticky-dismissed { display: none !important; }
+
+/* In the Elementor editor the bar sits in place so it can be styled. */
+.mwfe-sticky-editor { position: relative; visibility: visible; opacity: 1; transform: none; }
+
+.mwfe-sticky-inner {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 auto;
+	padding: 10px 16px;
+}
+.mwfe-sticky-thumb img {
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 8px;
+	display: block;
+}
+.mwfe-sticky-meta { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; margin-right: auto; }
+.mwfe-sticky-title {
+	font-weight: 700;
+	font-size: 15px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 340px;
+}
+.mwfe-sticky-price { font-weight: 800; color: #4f46e5; font-size: 15px; }
+.mwfe-sticky-price del { opacity: .55; font-weight: 600; margin-right: 6px; }
+.mwfe-sticky-price ins { text-decoration: none; }
+.mwfe-sticky-rating .star-rating { float: none; margin: 2px 0; }
+
+.mwfe-sticky-variations { display: flex; gap: 10px; flex-wrap: wrap; }
+.mwfe-sticky-var { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.mwfe-sticky-var select {
+	padding: 7px 9px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	max-width: 170px;
+}
+
+.mwfe-sticky-qty .mwfe-qty-input {
+	width: 64px;
+	padding: 8px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	text-align: center;
+}
+
+.mwfe-sticky-atc {
+	background: #4f46e5;
+	color: #fff;
+	font-weight: 700;
+	border: 0;
+	border-radius: 10px;
+	padding: 11px 22px;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color .2s ease;
+}
+.mwfe-sticky-atc:hover { background: #7c3aed; }
+.mwfe-sticky-atc:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+.mwfe-sticky-atc[disabled] { opacity: .55; cursor: not-allowed; }
+.mwfe-sticky-atc.mwfe-added { background: #059669; }
+.mwfe-sticky-view-cart { font-size: 13px; font-weight: 700; margin-left: 10px; white-space: nowrap; }
+
+.mwfe-sticky-close {
+	background: transparent;
+	border: 0;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	color: #6b7280;
+	padding: 4px 6px;
+}
+
+@media (max-width: 767px) {
+	.mwfe-sticky-inner { gap: 10px; padding: 8px 10px; flex-wrap: wrap; }
+	.mwfe-sticky-title { max-width: 180px; font-size: 14px; }
+	.mwfe-sticky-thumb img { width: 40px; height: 40px; }
+	.mwfe-sticky-variations { order: 5; flex-basis: 100%; }
+	.mwfe-sticky-atc { flex: 1 1 auto; padding: 11px 10px; }
+}

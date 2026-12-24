@@ -1,0 +1,225 @@
+{
+  "version": "0.4",
+  "title": "Majestic — Fashion Product Page",
+  "type": "page",
+  "content": [
+    {
+      "id": "09f11e2",
+      "elType": "section",
+      "settings": {
+        "padding": {
+          "unit": "px",
+          "top": "30",
+          "right": "0",
+          "bottom": "30",
+          "left": "0",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "b396a4c",
+          "elType": "column",
+          "settings": {
+            "_column_size": 55,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "02b66eb",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "",
+                  "id": ""
+                },
+                "caption_source": "none"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "f1255e6",
+          "elType": "column",
+          "settings": {
+            "_column_size": 45,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "84ec4a4",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "The piece everyone asks about",
+                "header_size": "h1",
+                "align": "left"
+              },
+              "elements": []
+            },
+            {
+              "id": "e5b82c3",
+              "elType": "widget",
+              "widgetType": "star-rating",
+              "settings": {
+                "rating": 5,
+                "align": "left"
+              },
+              "elements": []
+            },
+            {
+              "id": "288452a",
+              "elType": "widget",
+              "widgetType": "mwfe-sale-countdown",
+              "settings": {
+                "mode": "auto",
+                "heading_text": "This price ends in",
+                "display_style": "boxes",
+                "alignment": "left"
+              },
+              "elements": []
+            },
+            {
+              "id": "5cba3ba",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Fabric, fit and feel — the three things a fashion buyer wants before the size selector. Two short lines each, no essays.</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "690334f",
+              "elType": "widget",
+              "widgetType": "mwfe-low-stock",
+              "settings": {
+                "threshold": 3,
+                "text": "Almost gone — only {stock} left!",
+                "show_bar": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "54b3468",
+              "elType": "widget",
+              "widgetType": "mwfe-buy-now",
+              "settings": {
+                "button_text": "Buy It Now",
+                "full_width": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "94f42a9",
+              "elType": "widget",
+              "widgetType": "mwfe-trust-badges",
+              "settings": {
+                "layout": "grid"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "cc6757f",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "cbc5441",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "1ab4c0d",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Details & care",
+                "header_size": "h3"
+              },
+              "elements": []
+            },
+            {
+              "id": "6c631cb",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Materials, washing instructions, and your size advice. Fewer surprises here means fewer returns later.</p>"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "1f301a7",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "69453f0",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Shipping & returns",
+                "header_size": "h3"
+              },
+              "elements": []
+            },
+            {
+              "id": "af0149f",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Delivery times, return window, and who pays for returns. Say it plainly — this block sells almost as much as the photos.</p>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "ea6f439",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "66c8d3a",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "13ce6b7",
+              "elType": "widget",
+              "widgetType": "mwfe-sticky-add-to-cart",
+              "settings": {
+                "position": "bottom",
+                "show_trigger": "after_button",
+                "show_rating": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    }
+  ],
+  "page_settings": []
+}

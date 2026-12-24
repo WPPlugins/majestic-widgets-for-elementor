@@ -1,0 +1,225 @@
+{
+  "version": "0.4",
+  "title": "Majestic — Essential Product Page",
+  "type": "page",
+  "content": [
+    {
+      "id": "2f82c4b",
+      "elType": "section",
+      "settings": {
+        "padding": {
+          "unit": "px",
+          "top": "30",
+          "right": "0",
+          "bottom": "30",
+          "left": "0",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "0062799",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "3cf80a5",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "",
+                  "id": ""
+                },
+                "caption_source": "none"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "a325f06",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "674da44",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Your product name",
+                "header_size": "h1",
+                "align": "left"
+              },
+              "elements": []
+            },
+            {
+              "id": "e14a175",
+              "elType": "widget",
+              "widgetType": "star-rating",
+              "settings": {
+                "rating": 5,
+                "align": "left"
+              },
+              "elements": []
+            },
+            {
+              "id": "ac26362",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p><strong>€49.00</strong> — replace this line with your price (or your theme’s price block), then write the two sentences that make a visitor want this product.</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "d15afd2",
+              "elType": "widget",
+              "widgetType": "mwfe-sale-countdown",
+              "settings": {
+                "mode": "auto",
+                "heading_text": "Sale ends in",
+                "display_style": "boxes"
+              },
+              "elements": []
+            },
+            {
+              "id": "587f6db",
+              "elType": "widget",
+              "widgetType": "mwfe-low-stock",
+              "settings": {
+                "threshold": 5,
+                "show_bar": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "40d82af",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>A short, honest description: what it is, who it is for, and the one result it delivers. Keep it scannable — your buy buttons are right below.</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "faa88a4",
+              "elType": "widget",
+              "widgetType": "mwfe-buy-now",
+              "settings": {
+                "button_text": "Buy Now",
+                "full_width": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "092b669",
+              "elType": "widget",
+              "widgetType": "mwfe-trust-badges",
+              "settings": {
+                "layout": "row"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "c6d23a4",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "defa542",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "18fbd8c",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Why you will love it",
+                "header_size": "h2",
+                "align": "left"
+              },
+              "elements": []
+            },
+            {
+              "id": "ac63e9f",
+              "elType": "widget",
+              "widgetType": "icon-list",
+              "settings": {
+                "icon_list": [
+                  {
+                    "text": "Benefit one — the result, not the feature",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "text": "Benefit two — proof or a number",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "text": "Benefit three — remove the last doubt",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  }
+                ]
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "63f70d9",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "16c5db2",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "79d63ff",
+              "elType": "widget",
+              "widgetType": "mwfe-sticky-add-to-cart",
+              "settings": {
+                "position": "bottom",
+                "show_trigger": "after_button"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    }
+  ],
+  "page_settings": []
+}

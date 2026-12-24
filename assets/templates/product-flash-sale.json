@@ -1,0 +1,202 @@
+{
+  "version": "0.4",
+  "title": "Majestic — Flash Sale Landing",
+  "type": "page",
+  "content": [
+    {
+      "id": "3726a23",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#111827",
+        "padding": {
+          "unit": "px",
+          "top": "50",
+          "right": "0",
+          "bottom": "50",
+          "left": "0",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "0f63851",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "7cd1eb9",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "FLASH SALE",
+                "header_size": "h1",
+                "align": "center",
+                "title_color": "#ffffff"
+              },
+              "elements": []
+            },
+            {
+              "id": "a5cc5b7",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "One product. One price. When it is gone, it is gone.",
+                "header_size": "h3",
+                "align": "center",
+                "title_color": "#e5e7eb"
+              },
+              "elements": []
+            },
+            {
+              "id": "7c7e230",
+              "elType": "widget",
+              "widgetType": "mwfe-sale-countdown",
+              "settings": {
+                "mode": "evergreen",
+                "evergreen_hours": 24,
+                "heading_text": "Offer ends in",
+                "display_style": "boxes",
+                "alignment": "center"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "16f3acf",
+      "elType": "section",
+      "settings": {
+        "padding": {
+          "unit": "px",
+          "top": "40",
+          "right": "0",
+          "bottom": "40",
+          "left": "0",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "0410e1a",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "233f6ac",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "",
+                  "id": ""
+                },
+                "caption_source": "none"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "eb02bb8",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "7e80c06",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Your hero product",
+                "header_size": "h2"
+              },
+              "elements": []
+            },
+            {
+              "id": "1dae696",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>The pitch in three lines: the problem, the product, the proof. This page exists for one decision only.</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "04bb46d",
+              "elType": "widget",
+              "widgetType": "mwfe-low-stock",
+              "settings": {
+                "threshold": 10,
+                "show_bar": "yes",
+                "bar_reference": 50
+              },
+              "elements": []
+            },
+            {
+              "id": "d745002",
+              "elType": "widget",
+              "widgetType": "mwfe-buy-now",
+              "settings": {
+                "button_text": "Get Yours Now",
+                "full_width": "yes",
+                "clear_cart": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "998fc11",
+              "elType": "widget",
+              "widgetType": "mwfe-trust-badges",
+              "settings": {
+                "layout": "row"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "3270ccc",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "cedbaac",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "9af95d8",
+              "elType": "widget",
+              "widgetType": "mwfe-sticky-add-to-cart",
+              "settings": {
+                "position": "bottom",
+                "show_trigger": "always"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ],
+      "isInner": false
+    }
+  ],
+  "page_settings": []
+}

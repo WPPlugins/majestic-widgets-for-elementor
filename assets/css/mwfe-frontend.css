@@ -1,0 +1,181 @@
+/* Majestic Widgets for Elementor — conversion widgets (shared frontend).
+   Loaded by Elementor only on pages that use these widgets. */
+
+/* ---------- Accessibility utility (themes usually provide it; be safe) ---------- */
+.mwfe-widget .screen-reader-text {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	margin: -1px; padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Display-rule device visibility ---------- */
+@media (min-width: 1025px) {
+	.mwfe-hide-desktop { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+	.mwfe-hide-tablet { display: none !important; }
+}
+@media (max-width: 767px) {
+	.mwfe-hide-mobile { display: none !important; }
+}
+
+/* ---------- Editor helpers ---------- */
+.mwfe-editor-placeholder {
+	border: 1.5px dashed #a5b4fc;
+	background: #eef2ff;
+	color: #3730a3;
+	border-radius: 10px;
+	padding: 14px 16px;
+	font-size: 13px;
+	line-height: 1.5;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.mwfe-editor-placeholder strong { font-size: 13px; }
+.mwfe-editor-note {
+	font-size: 12px;
+	color: #92400e;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 8px;
+	padding: 6px 10px;
+	margin-bottom: 8px;
+}
+
+/* ---------- Sale Countdown ---------- */
+.mwfe-countdown { display: block; }
+.mwfe-countdown-heading {
+	display: block;
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+.mwfe-countdown-units {
+	display: inline-flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.mwfe-countdown-unit {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 58px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: #1e1e2f;
+}
+.mwfe-countdown-value {
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.1;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+}
+.mwfe-countdown-label {
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	color: #e5e7eb;
+}
+.mwfe-countdown-inline {
+	font-size: 22px;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+}
+.mwfe-countdown-sep { margin: 0 3px; opacity: .6; }
+.mwfe-countdown-inline-labels {
+	display: block;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	opacity: .75;
+	margin-top: 2px;
+}
+.mwfe-countdown-expired .mwfe-countdown-message { font-weight: 600; }
+
+/* ---------- Low Stock ---------- */
+.mwfe-low-stock { display: block; }
+.mwfe-low-stock-line {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.mwfe-low-stock-icon { display: inline-flex; }
+.mwfe-low-stock-text { font-weight: 700; }
+.mwfe-low-stock-bar {
+	display: block;
+	height: 8px;
+	border-radius: 999px;
+	background: #fee2e2;
+	margin-top: 8px;
+	overflow: hidden;
+}
+.mwfe-low-stock-bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: #dc2626;
+	transition: width .4s ease;
+}
+
+/* ---------- Trust & Payment Badges ---------- */
+.mwfe-trust-items {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.mwfe-trust-grid .mwfe-trust-items {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+}
+.mwfe-trust-column .mwfe-trust-items { flex-direction: column; }
+.mwfe-trust-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: #f8fafc;
+	border-radius: 12px;
+	padding: 10px 14px;
+	flex: 1 1 auto;
+}
+.mwfe-trust-icon { display: inline-flex; font-size: 22px; color: #4f46e5; }
+.mwfe-trust-text { display: flex; flex-direction: column; line-height: 1.3; text-align: left; }
+.mwfe-trust-title { font-weight: 700; font-size: 14px; }
+.mwfe-trust-subtitle { font-size: 12px; color: #64748b; }
+.mwfe-payments { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mwfe-payments-heading { font-size: 13px; font-weight: 600; }
+.mwfe-payments-icons { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.mwfe-pay-icon { width: 44px; height: auto; display: inline-block; vertical-align: middle; }
+
+/* ---------- Buy Now ---------- */
+.mwfe-buy-now-wrap { display: block; }
+.mwfe-buy-now {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	background: #111827;
+	color: #fff;
+	font-weight: 700;
+	padding: 13px 28px;
+	border-radius: 10px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color .2s ease, color .2s ease;
+}
+.mwfe-buy-now:hover { background: #4f46e5; color: #fff; }
+.mwfe-buy-now:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+.mwfe-buy-now-full .mwfe-buy-now { display: flex; width: 100%; }
+.mwfe-buy-now-disabled { opacity: .55; pointer-events: none; }
+.mwfe-buy-now-variations { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.mwfe-buy-now-var { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.mwfe-buy-now-var select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+.mwfe-buy-now-error { display: block; color: #b91c1c; font-size: 13px; margin-top: 8px; font-weight: 600; }
+.mwfe-buy-now-error[hidden] { display: none; }
+
+/* Shared variation selects */
+.mwfe-variation-select { max-width: 100%; }
