@@ -4,14 +4,14 @@ Tags: sticky add to cart, sales countdown timer, woocommerce countdown, elemento
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Elementor widgets for WooCommerce product pages that sell on mobile: a sticky add to cart bar, a sale countdown timer tied to your sale dates, low stock alerts, trust badges and a Buy Now button.
+Elementor widgets for WooCommerce: sticky add to cart bar, countdown timer, low stock alerts, trust badges and Buy Now for mobile product pages.
 
 == Description ==
 
@@ -93,6 +93,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 
 == Changelog ==
 
+= 2.0.1 =
+* Fixed the plugin listing short description (was truncated at 150 characters). No functional changes.
+
 = 2.0.0 =
 * NEW: Sticky Add to Cart Bar — appears when the buy button scrolls away; variations, quantity, AJAX add to cart.
 * NEW: Sale Countdown Timer — automatic mode linked to WooCommerce sale dates, plus manual and evergreen modes.
@@ -122,6 +125,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 * Initial release of Majestic Cards Addons for Elementor.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Listing fix only: the short description was truncated at 150 characters. No functional changes.
 
 = 2.0.0 =
 Majestic becomes a focused WooCommerce conversion pack: sticky add to cart, sale countdown timer, low stock alerts, trust badges and Buy Now — plus a setup wizard, a widget manager and free product-page templates. Note: the classic 1.x widgets (cards, galleries, timelines, social, quiz) were retired in this release; pages using them will show Elementor's missing-widget placeholder. Stay on 1.0.9 if you rely on the classic widgets.
