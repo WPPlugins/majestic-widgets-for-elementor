@@ -3,7 +3,7 @@
  * Plugin Name:       Majestic Widgets for Elementor – Sticky Add to Cart & Countdown Timer for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/majestic-widgets-for-elementor/
  * Description:       Conversion widgets for Elementor and WooCommerce: a sticky add to cart bar that keeps the buy button on screen, a sale countdown timer linked to your WooCommerce sale dates, low stock alerts, trust badges and a Buy Now button.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Author:            the_majestic_widgets
  * Author URI:        https://profiles.wordpress.org/majesticwidgets/
  * License:           GPLv3
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'MWFE_VERSION', '2.0.1' );
+define( 'MWFE_VERSION', '2.0.2' );
 define( 'MWFE_FILE', __FILE__ );
 define( 'MWFE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MWFE_URL', plugin_dir_url( __FILE__ ) );

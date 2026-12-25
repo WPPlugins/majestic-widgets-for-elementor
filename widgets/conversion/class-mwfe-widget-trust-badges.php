@@ -334,7 +334,7 @@ class MWFE_Widget_Trust_Badges extends MWFE_Widget_Base {
 		);
 	}
 
-	protected function render_content( $settings ) {
+	protected function mwfe_render_content( $settings ) {
 		$items   = isset( $settings['items'] ) && is_array( $settings['items'] ) ? $settings['items'] : self::default_items();
 		$layout  = $settings['layout'] ?? 'row';
 		$heading = $settings['payments_heading'] ?? '';

@@ -266,7 +266,7 @@ class MWFE_Widget_Buy_Now extends MWFE_Widget_Base {
 		return add_query_arg( $args, home_url( '/' ) );
 	}
 
-	protected function render_content( $settings ) {
+	protected function mwfe_render_content( $settings ) {
 		$product = $this->mwfe_product( $settings );
 		$editor  = MWFE_Helpers::is_editor();
 

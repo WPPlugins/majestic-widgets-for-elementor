@@ -239,7 +239,7 @@ class MWFE_Widget_Low_Stock extends MWFE_Widget_Base {
 		return null;
 	}
 
-	protected function render_content( $settings ) {
+	protected function mwfe_render_content( $settings ) {
 		$product   = $this->mwfe_product( $settings );
 		$editor    = MWFE_Helpers::is_editor();
 		$threshold = max( 1, (int) ( $settings['threshold'] ?? 5 ) );

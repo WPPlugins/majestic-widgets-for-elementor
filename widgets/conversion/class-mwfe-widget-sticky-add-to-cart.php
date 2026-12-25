@@ -179,7 +179,10 @@ class MWFE_Widget_Sticky_Add_To_Cart extends MWFE_Widget_Base {
 				'type'       => Controls_Manager::NUMBER,
 				'default'    => 0,
 				'min'        => 0,
-				'selectors'  => array( '{{WRAPPER}} .mwfe-sticky-inner' => 'max-width: {{VALUE}}px;' ),
+				// No 'selectors' entry on purpose: Elementor would print
+				// "max-width: 0px" for the default value and crush the bar.
+				// The width is applied as an inline style at render time,
+				// only when a positive value is set.
 				'condition'  => array( 'position' => 'bottom' ),
 			)
 		);
@@ -343,7 +346,7 @@ class MWFE_Widget_Sticky_Add_To_Cart extends MWFE_Widget_Base {
 		$this->add_display_rules_section( true );
 	}
 
-	protected function render_content( $settings ) {
+	protected function mwfe_render_content( $settings ) {
 		if ( MWFE_Helpers::truthy( $settings['hide_on_cart_checkout'] ?? 'yes' ) && MWFE_Helpers::is_cart_or_checkout() && ! MWFE_Helpers::is_editor() ) {
 			return;
 		}
@@ -388,9 +391,15 @@ class MWFE_Widget_Sticky_Add_To_Cart extends MWFE_Widget_Base {
 		foreach ( $data as $k => $v ) {
 			$attrs .= ' ' . $k . '="' . esc_attr( $v ) . '"';
 		}
+
+		// Content max width: applied inline, only for a positive value.
+		// 0 (the default) means full width — printing "max-width: 0px"
+		// here would crush the bar to ~30px.
+		$bar_max_width = isset( $settings['bar_max_width'] ) ? (int) $settings['bar_max_width'] : 0;
+		$inner_style   = $bar_max_width > 0 ? ' style="max-width: ' . $bar_max_width . 'px;"' : '';
 		?>
 		<div class="<?php echo esc_attr( implode( ' ', $bar_classes ) ); ?>"<?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attribute string built with esc_attr above. ?> role="region" aria-label="<?php esc_attr_e( 'Quick buy bar', MWFE_TEXT_DOMAIN ); ?>">
-			<div class="mwfe-sticky-inner">
+			<div class="mwfe-sticky-inner"<?php echo $inner_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integer-cast inline style built above. ?>>
 				<?php if ( MWFE_Helpers::truthy( $settings['show_image'] ?? 'yes' ) ) : ?>
 					<span class="mwfe-sticky-thumb"><img src="<?php echo esc_url( MWFE_Helpers::thumbnail_url( $product ) ); ?>" alt="" loading="lazy"></span>
 				<?php endif; ?>

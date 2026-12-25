@@ -364,7 +364,7 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 		return array( 'target' => $window['to'], 'evergreen' => 0, 'reason' => 'sale-end' );
 	}
 
-	protected function render_content( $settings ) {
+	protected function mwfe_render_content( $settings ) {
 		$product = $this->mwfe_product( $settings );
 		$editor  = MWFE_Helpers::is_editor();
 		$info    = $this->resolve_target( $settings, $product );

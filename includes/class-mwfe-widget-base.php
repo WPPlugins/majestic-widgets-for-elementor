@@ -11,7 +11,7 @@
  *  - an editor placeholder when there is nothing to show yet, instead of
  *    an invisible widget the merchant cannot find.
  *
- * Child classes implement render_content() instead of render().
+ * Child classes implement mwfe_render_content() instead of render().
  *
  * @package MajesticWidgets
  */
@@ -270,14 +270,14 @@ abstract class MWFE_Widget_Base extends \Elementor\Widget_Base {
 		// Buffer the content: when a widget has nothing to show (e.g. the
 		// countdown is not running), no empty wrapper is printed at all.
 		ob_start();
-		$this->render_content( $settings );
+		$this->mwfe_render_content( $settings );
 		$content = ob_get_clean();
 		if ( '' === trim( (string) $content ) ) {
 			return;
 		}
 
 		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
-		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget output, escaped per-field inside render_content().
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget output, escaped per-field inside mwfe_render_content().
 		echo '</div>';
 	}
 
@@ -286,7 +286,7 @@ abstract class MWFE_Widget_Base extends \Elementor\Widget_Base {
 	 *
 	 * @param array $settings Settings for display.
 	 */
-	abstract protected function render_content( $settings );
+	abstract protected function mwfe_render_content( $settings );
 
 	/**
 	 * Evaluate the server-side display rules.

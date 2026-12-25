@@ -4,7 +4,7 @@ Tags: sticky add to cart, sales countdown timer, woocommerce countdown, elemento
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
@@ -93,6 +93,10 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 
 == Changelog ==
 
+= 2.0.2 =
+* CRITICAL FIX: the conversion widgets could trigger a PHP fatal error ("critical error") on sites running current Elementor versions, because the widget base class redeclared an Elementor core method. The internal rendering method was renamed so it can never collide with Elementor again. If your pages showed a critical error with 2.0.0/2.0.1, update now.
+* FIX: the Sticky Add to Cart bar could render squeezed to a ~30px column when the "Content max width" setting was left at its default (0 = full width). The max width is now applied only when a positive value is set; existing saved values keep working.
+
 = 2.0.1 =
 * Fixed the plugin listing short description (was truncated at 150 characters). No functional changes.
 
@@ -125,6 +129,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 * Initial release of Majestic Cards Addons for Elementor.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Hotfix: fixes a possible "critical error" with current Elementor versions and a sticky bar width bug. Update recommended for everyone on 2.0.x.
 
 = 2.0.1 =
 Listing fix only: the short description was truncated at 150 characters. No functional changes.
