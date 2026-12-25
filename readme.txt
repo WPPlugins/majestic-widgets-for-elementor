@@ -1,23 +1,31 @@
 === Majestic Widgets for Elementor – Sticky Add to Cart & Countdown Timer for WooCommerce ===
 Contributors: majesticwidgets
-Tags: sticky add to cart, sales countdown timer, woocommerce countdown, elementor woocommerce, low stock
+Tags: elementor widgets, woocommerce product page, sticky add to cart, sale countdown timer, low stock
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Elementor widgets for WooCommerce: sticky add to cart bar, countdown timer, low stock alerts, trust badges and Buy Now for mobile product pages.
+Elementor widgets for WooCommerce product pages: sticky add to cart, sale countdown timer, low stock alerts, trust badges and a Buy Now button.
 
 == Description ==
 
 **Your product pages have a mobile problem.** On a phone, a product page is long — photos, description, reviews — and the Add to Cart button scrolls out of view in the first seconds. Most mobile visitors never see it again. Majestic Widgets fixes that with the conversion widgets Elementor does not give you — a sticky add to cart bar that follows the scroll, a sale countdown timer synced to each product, low stock alerts, trust badges and a Buy Now button — built natively for the editor: drag, drop, style, done. No shortcodes, no code.
 
 Every widget reads the product on the page automatically. The countdown timer uses your product's own WooCommerce sale dates. The stock alert uses your real stock quantity. The sticky add to cart bar mirrors the product — image, price, variations, quantity — and follows the scroll.
+
+= Watch Majestic Widgets in action (1-minute demo) =
+
+See all five widgets working on a real WooCommerce product page — installation, the setup wizard, the live sale countdown, the low stock alert, Buy Now to checkout, and the sticky add to cart bar in action:
+
+https://www.youtube.com/watch?v=-NwfCR2WrL4
+
+Full product page, widget-by-widget details and the free template kit: [Majestic Widgets on sharkdropship.com](https://sharkdropship.com/majestic)
 
 = Sticky Add to Cart Bar for Elementor & WooCommerce =
 
@@ -82,16 +90,22 @@ Yes. It adds the product through WooCommerce's own flow, then redirects straight
 = Is there a Premium version? =
 A Premium add-on is in development (sitewide countdown campaigns, sticky bar on cart & checkout, "sold" social proof, pro templates). The free widgets are complete and stay free.
 
+= Can I see the widgets before installing? =
+Yes — the 1-minute demo video at the top of this page shows all five widgets on a real WooCommerce store, and the [product page on sharkdropship.com](https://sharkdropship.com/majestic) walks through each widget. The plugin is free, and the included templates let you try everything on your own product pages in minutes.
+
 == Screenshots ==
 
-1. A mobile product page with the sticky add to cart bar keeping the buy button on screen.
-2. The sale countdown timer counting down to a product's WooCommerce sale end date.
-3. Low stock alert with stock bar, next to trust & payment badges.
+1. Sticky add to cart bar on a mobile WooCommerce product page in Elementor — the buy button stays on screen.
+2. Sale countdown timer widget counting down to the product's WooCommerce sale end date.
+3. Low stock alert with stock bar, next to trust & payment badges on a product page.
 4. The Majestic dashboard: store checks, widget states and quick actions.
-5. The 4-step setup wizard.
-6. The widget manager: switch each of the five conversion widgets on or off.
+5. The 4-step setup wizard: checks, widget choice and your first template.
+6. The widget manager: switch each of the five WooCommerce conversion widgets on or off.
 
 == Changelog ==
+
+= 2.0.3 =
+* Listing update: refreshed WordPress.org description — official 1-minute demo video, link to the product page on sharkdropship.com, clearer widget summaries and screenshot captions. No functional changes.
 
 = 2.0.2 =
 * CRITICAL FIX: the conversion widgets could trigger a PHP fatal error ("critical error") on sites running current Elementor versions, because the widget base class redeclared an Elementor core method. The internal rendering method was renamed so it can never collide with Elementor again. If your pages showed a critical error with 2.0.0/2.0.1, update now.
@@ -129,6 +143,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 * Initial release of Majestic Cards Addons for Elementor.
 
 == Upgrade Notice ==
+
+= 2.0.3 =
+Listing-only update: description, demo video and links refreshed. No functional changes.
 
 = 2.0.2 =
 Hotfix: fixes a possible "critical error" with current Elementor versions and a sticky bar width bug. Update recommended for everyone on 2.0.x.
