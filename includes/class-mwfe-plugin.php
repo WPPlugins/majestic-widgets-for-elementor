@@ -70,6 +70,11 @@ class MWFE_Plugin {
 		// enough for the queried product to be known.
 		add_action( 'wp', array( $this, 'track_recently_viewed' ) );
 
+		// Recently Viewed (2.3.1): the server hook above never runs on
+		// pages served by a full-page cache, so a small browser-side
+		// tracker records the same view in the same cookie.
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_recent_tracker' ) );
+
 		// Opt-in anonymous usage sharing (2.2): registers its weekly
 		// cron callback. The class itself guarantees nothing is
 		// scheduled and nothing is sent until the admin opts in.
@@ -273,6 +278,52 @@ class MWFE_Plugin {
 		);
 		// Make the just-recorded view visible to this same request's render.
 		$_COOKIE[ MWFE_Helpers::RECENT_COOKIE ] = implode( ',', $ids );
+	}
+
+	/**
+	 * Recently Viewed, cache-proof half (2.3.1): on single product
+	 * pages, enqueue the browser-side tracker and hand it the product
+	 * id. The localised data is part of the page's own HTML, so even
+	 * when a full-page cache serves the page without running PHP, the
+	 * id is the right one and the script still records the view —
+	 * into the very same cookie the server hook maintains.
+	 * Independent of the widget being placed on the page: the history
+	 * must fill wherever the visitor browses, not only where the
+	 * carousel happens to sit.
+	 */
+	public function enqueue_recent_tracker() {
+		if ( ! MWFE_Helpers::has_woocommerce() || ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		if ( ! MWFE_Widget_Manager::is_enabled( 'mwfe-recently-viewed' ) ) {
+			return;
+		}
+		$product_id = 0;
+		if ( function_exists( 'get_queried_object_id' ) ) {
+			$product_id = (int) get_queried_object_id();
+		}
+		if ( ! $product_id ) {
+			global $product;
+			if ( $product instanceof \WC_Product ) {
+				$product_id = (int) $product->get_id();
+			}
+		}
+		if ( ! $product_id ) {
+			return;
+		}
+		if ( ! wp_script_is( 'mwfe-recent-tracker', 'registered' ) ) {
+			wp_register_script( 'mwfe-recent-tracker', MWFE_URL . 'assets/js/mwfe-recent-tracker.js', array(), MWFE_VERSION, true );
+		}
+		wp_localize_script(
+			'mwfe-recent-tracker',
+			'mwfeRecentTracker',
+			array(
+				'productId'  => $product_id,
+				'cookieName' => MWFE_Helpers::RECENT_COOKIE,
+				'cookiePath' => defined( 'COOKIEPATH' ) && COOKIEPATH ? COOKIEPATH : '/',
+			)
+		);
+		wp_enqueue_script( 'mwfe-recent-tracker' );
 	}
 
 	/**

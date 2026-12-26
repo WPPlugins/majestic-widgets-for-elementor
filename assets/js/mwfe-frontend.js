@@ -313,7 +313,11 @@
 			var total = selected().reduce(function (sum, c) {
 				return sum + (parseFloat(c.getAttribute('data-price')) || 0);
 			}, 0);
-			if (totalEl) { totalEl.textContent = formatPrice(total); }
+			// formatPrice() returns WooCommerce price HTML (currency symbol
+			// entity + format string), the same markup wc_price() renders
+			// server-side — it must go in as HTML, not text, or the entities
+			// would show literally (e.g. "27,48&nbsp;&euro;").
+			if (totalEl) { totalEl.innerHTML = formatPrice(total); }
 			return total;
 		}
 		checks.forEach(function (c) { c.addEventListener('change', refreshTotal); });

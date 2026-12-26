@@ -4,7 +4,7 @@ Tags: sticky add to cart, frequently bought together, countdown timer, estimated
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
@@ -144,6 +144,11 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 
 == Changelog ==
 
+= 2.3.1 =
+* FIX: Frequently Bought Together — the live bundle total now renders as a formatted WooCommerce price. The JavaScript refresh was writing the price as plain text, so the currency symbol and spacing showed up as raw HTML entities (e.g. "27,48&nbsp;&euro;") as soon as a checkbox changed.
+* FIX: Recently Viewed Products — views are now also recorded by a small browser-side tracker on every product page. The server-only recording never ran on shops behind a full-page cache (the cached page is served without executing PHP), leaving the history empty there; the tracker writes the same cookie, with the same rules, straight from the visitor's browser.
+* Estimated Delivery Date now renders as a proper card — white surface, border, and the icon in an indigo-to-violet disc — matching the other widgets. The computed dates and countdown are unchanged.
+
 = 2.3.0 =
 * NEW: Frequently Bought Together — companions from the product's cross-sells, up-sells or best sellers of its category (or a hand-picked list), each with a checkbox, a live bundle total and one button that adds everything ticked to the cart at once. Only products that can really be bought directly get a checkbox.
 * NEW: Estimated Delivery Date — "Order within 04:12:36 — get it by Friday 2 January", computed from your daily order cutoff, transit time in working days and non-shipping days, in your store timezone. Past the cutoff the promise rolls to the next day by itself.
@@ -197,6 +202,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 * Initial release of Majestic Cards Addons for Elementor.
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+Fixes the Frequently Bought Together total (it could show raw HTML entities instead of the formatted price), makes Recently Viewed record views even on full-page-cached shops thanks to a browser-side tracker, and gives Estimated Delivery Date its finished card design.
 
 = 2.3.0 =
 Three new widgets: Frequently Bought Together (cross-sell bundles with a grouped add to cart), Estimated Delivery Date (computed from your cutoff and transit days) and Recently Viewed Products (the visitor's own history). Also adds a strictly opt-in, anonymous usage report (off by default — nothing is sent unless you enable it on the Majestic dashboard) and an "Already reviewed" button on the review prompt.

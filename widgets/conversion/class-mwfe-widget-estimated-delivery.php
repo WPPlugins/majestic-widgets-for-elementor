@@ -434,7 +434,7 @@ class MWFE_Widget_Estimated_Delivery extends MWFE_Widget_Base {
 		$next        = $est['next'];
 		$next_text   = self::promise_text( $settings, $next );
 		?>
-		<div class="mwfe-delivery" data-mwfe-delivery
+		<div class="mwfe-delivery mwfe-delivery-card" data-mwfe-delivery
 			data-target="<?php echo esc_attr( $est['target_ts'] ); ?>"
 			data-next-target="<?php echo esc_attr( $next['target_ts'] ); ?>"
 			data-next-promise="<?php echo esc_attr( $next_text ); ?>">

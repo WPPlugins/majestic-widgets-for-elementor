@@ -259,20 +259,36 @@
 .mwfe-fbt-msg { display: block; width: 100%; color: #b91c1c; font-size: 13px; font-weight: 600; }
 .mwfe-fbt-msg[hidden] { display: none; }
 
-/* ---------- Estimated Delivery Date (2.3) ---------- */
+/* ---------- Estimated Delivery Date (2.3, card since 2.3.1) ---------- */
 .mwfe-delivery {
 	display: flex;
-	align-items: flex-start;
-	gap: 10px;
+	align-items: center;
+	gap: 12px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 14px 16px;
 	color: #1e1e2f;
 	line-height: 1.45;
 }
-.mwfe-delivery-icon { display: inline-flex; font-size: 20px; color: #4f46e5; margin-top: 1px; }
+.mwfe-delivery-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #4f46e5, #7c3aed);
+	color: #fff;
+	font-size: 18px;
+}
+.mwfe-delivery-icon svg { width: 18px; height: 18px; fill: #fff; }
 .mwfe-delivery-lines { display: flex; flex-direction: column; gap: 1px; }
 .mwfe-delivery-order { font-size: 14px; }
-.mwfe-delivery-timer { font-variant-numeric: tabular-nums; }
+.mwfe-delivery-timer { font-variant-numeric: tabular-nums; font-weight: 700; }
 .mwfe-delivery-promise { font-size: 15px; }
-.mwfe-delivery-date { color: #4f46e5; }
+.mwfe-delivery-date { color: #4f46e5; font-weight: 700; }
 
 /* ---------- Recently Viewed Products (2.3) ---------- */
 .mwfe-recent { display: block; }
