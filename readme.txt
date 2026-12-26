@@ -4,7 +4,7 @@ Tags: sticky add to cart, frequently bought together, countdown timer, estimated
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.3
+Stable tag: 2.3.4
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
@@ -24,6 +24,8 @@ If you sell with WooCommerce and build your product pages in Elementor, you know
 Majestic Widgets replaces all of that with one pack of nine widgets, built natively for the Elementor editor: drag, drop, style, done. No shortcodes, no code. Every widget reads your real store data by itself — your sale dates, your stock quantities, your shipping settings, your visitor's cart and history — so there is nothing to keep in sync by hand. A 4-step setup wizard gets you from activation to a selling product page in about two minutes, and three free ready-made product page templates are included.
 
 Below: what each widget does, the settings that matter, and a short video of each one in action on a real store.
+
+**See all nine widgets on the product page — live examples, settings and one video per widget: https://sharkdropship.com/majestic**
 
 = Sticky Add to Cart =
 
@@ -188,6 +190,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 9. Recently Viewed Products: the visitor's own history with product names and prices — here an iPhone and an Echo Dot they had just opened.
 
 == Changelog ==
+
+= 2.3.4 =
+* Listing: the plugin now links to its product page (one demo video per widget) — no code changes.
 
 = 2.3.3 =
 * Fix: the nine widget videos are now embedded as players in the description below (they previously appeared as plain links).
