@@ -318,7 +318,7 @@ class MWFE_Widget_Buy_Now extends MWFE_Widget_Base {
 				</span>
 			<?php endif; ?>
 
-			<a href="<?php echo esc_url( $url ); ?>" class="mwfe-buy-now<?php echo $disabled ? ' mwfe-buy-now-disabled' : ''; ?>" role="button"<?php echo $disabled ? ' aria-disabled="true"' : ''; ?>>
+			<a href="<?php echo esc_url( $url ); ?>" class="mwfe-buy-now<?php echo $disabled ? ' mwfe-buy-now-disabled' : ''; ?>" role="button"<?php echo $disabled ? ' aria-disabled="true"' : ''; ?><?php echo MWFE_Stats::click_attr( 'mwfe-buy-now' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute built by MWFE_Stats. ?>>
 				<?php
 				if ( 'after' !== ( $settings['icon_position'] ?? 'before' ) ) {
 					echo $icon_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon HTML from Elementor Icons_Manager.

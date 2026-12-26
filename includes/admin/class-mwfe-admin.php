@@ -41,6 +41,7 @@ class MWFE_Admin {
 		add_action( 'wp_ajax_mwfe_import_template', array( $this, 'ajax_import_template' ) );
 		add_action( 'admin_post_mwfe_download_template', array( $this, 'download_template' ) );
 		add_action( 'admin_post_mwfe_review_action', array( $this, 'review_action' ) );
+		add_action( 'admin_post_mwfe_telemetry_action', array( $this, 'telemetry_action' ) );
 
 		// "Settings" link on the plugins list.
 		add_filter( 'plugin_action_links_' . plugin_basename( MWFE_FILE ), array( $this, 'action_links' ) );
@@ -187,6 +188,14 @@ class MWFE_Admin {
 			$state['completed_at'] = time();
 			update_option( 'mwfe_wizard', $state );
 		}
+		// Opt-in usage sharing (2.2): the wizard's final step carries a
+		// clearly-labelled, unchecked-by-default checkbox. Only a '1'
+		// is honoured here — the wizard can grant consent, never revoke
+		// it (switching off lives on the dashboard card, next to the
+		// full explanation of what is sent).
+		if ( isset( $_POST['telemetry'] ) && '1' === (string) $_POST['telemetry'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified by ajax_guard().
+			MWFE_Telemetry::set_consent( true );
+		}
 		wp_send_json_success( array( 'wizard' => $state ) );
 	}
 
@@ -287,6 +296,7 @@ class MWFE_Admin {
 		echo '<div class="notice notice-info"><p>';
 		echo esc_html__( 'You have been selling with Majestic Widgets for a week now. If the sticky bar or the countdown earned you even one extra sale, a 5-star review helps other merchants find the plugin — and keeps it free.', MWFE_TEXT_DOMAIN );
 		echo ' <a class="button button-primary" href="' . esc_url( self::review_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Leave a review', MWFE_TEXT_DOMAIN ) . '</a>';
+		echo ' <a class="button" href="' . esc_url( $mk( 'done' ) ) . '">' . esc_html__( 'Already reviewed', MWFE_TEXT_DOMAIN ) . '</a>';
 		echo ' <a class="button" href="' . esc_url( $mk( 'later' ) ) . '">' . esc_html__( 'Maybe later', MWFE_TEXT_DOMAIN ) . '</a>';
 		echo ' <a href="' . esc_url( $mk( 'never' ) ) . '">' . esc_html__( 'Don’t ask again', MWFE_TEXT_DOMAIN ) . '</a>';
 		echo '</p></div>';
@@ -313,6 +323,43 @@ class MWFE_Admin {
 			$state['done'] = 1;
 		}
 		update_option( self::REVIEW_OPTION, $state );
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=mwfe-dashboard' ) );
+		exit;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Opt-in usage sharing (2.2)
+	 * ---------------------------------------------------------------- */
+
+	/**
+	 * Nonced URL for a telemetry choice (dashboard card buttons).
+	 *
+	 * @param string $choice 'enable' or 'disable'.
+	 * @return string
+	 */
+	public static function telemetry_url( $choice ) {
+		return wp_nonce_url(
+			add_query_arg( array( 'action' => 'mwfe_telemetry_action', 'choice' => $choice ), admin_url( 'admin-post.php' ) ),
+			'mwfe_telemetry_action'
+		);
+	}
+
+	/**
+	 * Handle the dashboard card's opt-in / opt-out buttons.
+	 * 'enable' covers both "yes, count me in" and a later change of
+	 * mind; 'disable' covers both "no thanks" and switching off.
+	 */
+	public function telemetry_action() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', MWFE_TEXT_DOMAIN ) );
+		}
+		check_admin_referer( 'mwfe_telemetry_action' );
+		$choice = isset( $_GET['choice'] ) ? sanitize_key( wp_unslash( $_GET['choice'] ) ) : '';
+		if ( 'enable' === $choice ) {
+			MWFE_Telemetry::set_consent( true );
+		} elseif ( 'disable' === $choice ) {
+			MWFE_Telemetry::set_consent( false );
+		}
 		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=mwfe-dashboard' ) );
 		exit;
 	}

@@ -250,6 +250,34 @@ class MWFE_Helpers {
 	}
 
 	/**
+	 * Current cart total (displayed subtotal, tax display respected),
+	 * or null when there is no cart to read.
+	 *
+	 * @return float|null
+	 */
+	public static function cart_total() {
+		if ( ! self::has_woocommerce() ) {
+			return null;
+		}
+		$wc = WC();
+		if ( ! $wc || ! isset( $wc->cart ) || ! $wc->cart ) {
+			return null;
+		}
+		$cart = $wc->cart;
+		if ( method_exists( $cart, 'get_displayed_subtotal' ) ) {
+			return (float) $cart->get_displayed_subtotal();
+		}
+		if ( method_exists( $cart, 'get_subtotal' ) ) {
+			$total = (float) $cart->get_subtotal();
+			if ( method_exists( $cart, 'get_subtotal_tax' ) ) {
+				$total += (float) $cart->get_subtotal_tax();
+			}
+			return $total;
+		}
+		return null;
+	}
+
+	/**
 	 * Parse a widget setting that may be 'yes'/'' (Elementor switcher).
 	 *
 	 * @param mixed $value Raw setting.
@@ -257,5 +285,77 @@ class MWFE_Helpers {
 	 */
 	public static function truthy( $value ) {
 		return 'yes' === $value || true === $value || 1 === $value || '1' === $value;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Recently Viewed (2.3): the visitor's product history, kept in a
+	 * cookie in their own browser. These helpers live here — not in
+	 * the widget class — because the tracking hook must work on plain
+	 * WooCommerce product pages too, where Elementor may never load
+	 * the widget classes. Nothing is stored server-side.
+	 * ---------------------------------------------------------------- */
+
+	const RECENT_COOKIE = 'mwfe_recently_viewed';
+
+	const RECENT_MAX = 12;
+
+	/**
+	 * Parse a raw cookie value into a clean list of product ids
+	 * (positive integers, deduplicated, most recent first, capped).
+	 *
+	 * @param mixed $raw Raw cookie value.
+	 * @return int[]
+	 */
+	public static function parse_recent_cookie( $raw ) {
+		if ( ! is_string( $raw ) || '' === $raw ) {
+			return array();
+		}
+		$out = array();
+		foreach ( explode( ',', $raw ) as $piece ) {
+			$id = (int) trim( $piece );
+			if ( $id > 0 && ! in_array( $id, $out, true ) ) {
+				$out[] = $id;
+			}
+			if ( count( $out ) >= self::RECENT_MAX ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The visitor's viewed ids, from the current request's cookie.
+	 *
+	 * @return int[]
+	 */
+	public static function recent_viewed_ids() {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- value is parsed into positive integers by parse_recent_cookie().
+		return self::parse_recent_cookie( isset( $_COOKIE[ self::RECENT_COOKIE ] ) ? (string) wp_unslash( $_COOKIE[ self::RECENT_COOKIE ] ) : '' );
+	}
+
+	/**
+	 * Record a view: the product goes first, duplicates collapse,
+	 * the list is capped. Pure function — the caller sets the cookie.
+	 *
+	 * @param int[] $existing   Current list.
+	 * @param int   $product_id Just-viewed product.
+	 * @return int[]
+	 */
+	public static function merge_recent_viewed( $existing, $product_id ) {
+		$product_id = (int) $product_id;
+		if ( $product_id <= 0 ) {
+			return array_values( (array) $existing );
+		}
+		$out = array( $product_id );
+		foreach ( (array) $existing as $id ) {
+			$id = (int) $id;
+			if ( $id > 0 && $id !== $product_id && ! in_array( $id, $out, true ) ) {
+				$out[] = $id;
+			}
+			if ( count( $out ) >= self::RECENT_MAX ) {
+				break;
+			}
+		}
+		return $out;
 	}
 }

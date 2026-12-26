@@ -439,7 +439,7 @@ class MWFE_Widget_Sticky_Add_To_Cart extends MWFE_Widget_Base {
 					</span>
 				<?php endif; ?>
 
-				<button type="button" class="mwfe-sticky-atc" <?php disabled( ! $product->is_in_stock() ); ?>>
+				<button type="button" class="mwfe-sticky-atc" <?php disabled( ! $product->is_in_stock() ); ?><?php echo MWFE_Stats::click_attr( 'mwfe-sticky-add-to-cart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute built by MWFE_Stats. ?>>
 					<?php echo esc_html( $product->is_in_stock() ? ( $settings['button_text'] ?? __( 'Add to cart', MWFE_TEXT_DOMAIN ) ) : __( 'Out of stock', MWFE_TEXT_DOMAIN ) ); ?>
 				</button>
 

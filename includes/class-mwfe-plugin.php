@@ -54,6 +54,27 @@ class MWFE_Plugin {
 		add_filter( 'woocommerce_add_to_cart_redirect', array( $this, 'buy_now_redirect' ), 20 );
 		add_action( 'template_redirect', array( $this, 'buy_now_maybe_clear_cart' ), 5 );
 
+		// Engagement counters: a public beacon on the site's own admin-ajax
+		// (guests included). It stores integers in the site's database only.
+		add_action( 'wp_ajax_mwfe_track', array( 'MWFE_Stats', 'ajax_track' ) );
+		add_action( 'wp_ajax_nopriv_mwfe_track', array( 'MWFE_Stats', 'ajax_track' ) );
+
+		// Free Shipping bar: live cart total for the bar's JS updates.
+		add_action( 'wc_ajax_mwfe_ship_state', array( $this, 'ajax_ship_state' ) );
+
+		// Frequently Bought Together (2.3): add the ticked bundle in one call.
+		add_action( 'wc_ajax_mwfe_fbt_add', array( $this, 'ajax_fbt_add' ) );
+
+		// Recently Viewed (2.3): remember product views in the visitor's
+		// own cookie. 'wp' fires early enough for setcookie() and late
+		// enough for the queried product to be known.
+		add_action( 'wp', array( $this, 'track_recently_viewed' ) );
+
+		// Opt-in anonymous usage sharing (2.2): registers its weekly
+		// cron callback. The class itself guarantees nothing is
+		// scheduled and nothing is sent until the admin opts in.
+		new MWFE_Telemetry();
+
 		if ( is_admin() ) {
 			require_once MWFE_PATH . 'includes/class-mwfe-templates.php';
 			require_once MWFE_PATH . 'includes/admin/class-mwfe-admin.php';
@@ -144,10 +165,114 @@ class MWFE_Plugin {
 						'viewCart' => __( 'View cart', MWFE_TEXT_DOMAIN ),
 						'error'    => __( 'Something went wrong. Please try again.', MWFE_TEXT_DOMAIN ),
 						'chooseOptions' => __( 'Please choose the product options first.', MWFE_TEXT_DOMAIN ),
+						'selectAtLeastOne' => __( 'Select at least one product first.', MWFE_TEXT_DOMAIN ),
+						'addedBundle' => __( 'Added to cart', MWFE_TEXT_DOMAIN ),
+					),
+					'price'        => array(
+						'symbol'       => function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '',
+						'format'       => function_exists( 'get_woocommerce_price_format' ) ? get_woocommerce_price_format() : '%1$s%2$s',
+						'decimals'     => function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2,
+						'decimalSep'   => function_exists( 'wc_get_price_decimal_separator' ) ? wc_get_price_decimal_separator() : '.',
+						'thousandSep'  => function_exists( 'wc_get_price_thousand_separator' ) ? wc_get_price_thousand_separator() : ',',
 					),
 				)
 			);
 		}
+	}
+
+	/**
+	 * WC-AJAX endpoint for the Free Shipping bar: the visitor's current
+	 * cart total, so the bar can update without a page reload.
+	 */
+	public function ajax_ship_state() {
+		$total = MWFE_Helpers::cart_total();
+		wp_send_json_success(
+			array(
+				'total'      => null === $total ? 0 : $total,
+				'total_html' => null === $total || ! function_exists( 'wc_price' ) ? '' : wc_price( $total ),
+			)
+		);
+	}
+
+	/**
+	 * WC-AJAX endpoint for Frequently Bought Together: add every ticked
+	 * product (quantity 1 each) to the visitor's cart in one request.
+	 * Products that refuse (out of stock, not purchasable, variable…)
+	 * are skipped by WooCommerce itself; the response reports how many
+	 * actually landed, so the widget can answer honestly.
+	 */
+	public function ajax_fbt_add() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- public shop action on the visitor's own cart, same trust model as WooCommerce's own add_to_cart endpoint; it only ever adds published products to the caller's cart.
+		$raw = isset( $_POST['product_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['product_ids'] ) ) : '';
+		$ids = array();
+		foreach ( explode( ',', (string) $raw ) as $piece ) {
+			$id = (int) trim( $piece );
+			if ( $id > 0 && ! in_array( $id, $ids, true ) ) {
+				$ids[] = $id;
+			}
+		}
+		if ( empty( $ids ) || ! MWFE_Helpers::has_woocommerce() || ! WC()->cart ) {
+			wp_send_json_error( array( 'message' => 'nothing to add' ), 400 );
+		}
+		$added = 0;
+		foreach ( $ids as $id ) {
+			$product = wc_get_product( $id );
+			// Same eligibility as the widget's checkboxes: simple products
+			// only — variable/grouped/external products need their own page.
+			if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() || ! $product->is_type( 'simple' ) ) {
+				continue;
+			}
+			if ( WC()->cart->add_to_cart( $id, 1 ) ) {
+				$added++;
+			}
+		}
+		wp_send_json_success(
+			array(
+				'added'    => $added,
+				'cart_url' => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
+			)
+		);
+	}
+
+	/**
+	 * Recently Viewed tracking: on a single product page, push the
+	 * product to the front of the visitor's cookie list. The list
+	 * never leaves the visitor's browser — the server stores nothing.
+	 */
+	public function track_recently_viewed() {
+		if ( ! MWFE_Helpers::has_woocommerce() || ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		if ( headers_sent() ) {
+			return;
+		}
+		$product_id = 0;
+		if ( function_exists( 'get_queried_object_id' ) ) {
+			$product_id = (int) get_queried_object_id();
+		}
+		if ( ! $product_id ) {
+			global $product;
+			if ( $product instanceof \WC_Product ) {
+				$product_id = (int) $product->get_id();
+			}
+		}
+		if ( ! $product_id ) {
+			return;
+		}
+		$ids = MWFE_Helpers::merge_recent_viewed( MWFE_Helpers::recent_viewed_ids(), $product_id );
+		setcookie(
+			MWFE_Helpers::RECENT_COOKIE,
+			implode( ',', $ids ),
+			array(
+				'expires'  => time() + 30 * DAY_IN_SECONDS,
+				'path'     => defined( 'COOKIEPATH' ) && COOKIEPATH ? COOKIEPATH : '/',
+				'secure'   => function_exists( 'is_ssl' ) && is_ssl(),
+				'httponly' => false, // The widget's list is the visitor's own data; JS may read it for cache-proof pages later.
+				'samesite' => 'Lax',
+			)
+		);
+		// Make the just-recorded view visible to this same request's render.
+		$_COOKIE[ MWFE_Helpers::RECENT_COOKIE ] = implode( ',', $ids );
 	}
 
 	/**
@@ -199,7 +324,7 @@ class MWFE_Plugin {
 		}
 		if ( ! MWFE_Helpers::has_woocommerce() ) {
 			echo '<div class="notice notice-info"><p>';
-			echo esc_html__( 'Majestic Widgets: install WooCommerce to unlock the conversion widgets (Sticky Add to Cart, Sale Countdown Timer, Low Stock Alert, Trust Badges, Buy Now).', MWFE_TEXT_DOMAIN );
+			echo esc_html__( 'Majestic Widgets: install WooCommerce to unlock the conversion widgets (Sticky Add to Cart, Sale Countdown Timer, Low Stock Alert, Free Shipping Bar, Frequently Bought Together, Estimated Delivery Date, Trust Badges, Buy Now, Recently Viewed).', MWFE_TEXT_DOMAIN );
 			echo '</p></div>';
 		}
 	}

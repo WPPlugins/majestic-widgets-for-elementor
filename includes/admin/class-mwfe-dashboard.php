@@ -62,7 +62,7 @@ class MWFE_Dashboard {
 		$total    = count( MWFE_Widget_Manager::all_widgets() );
 		?>
 		<div class="wrap mwfe-admin">
-			<?php self::hero( __( 'Mobile product pages that sell: a sticky buy button, a sale countdown linked to your real sale dates, honest stock urgency, trust badges and one-click checkout — native in Elementor.', MWFE_TEXT_DOMAIN ) ); ?>
+			<?php self::hero( __( 'Mobile product pages that sell: a sticky buy button, a sale countdown linked to your real sale dates, frequently bought together bundles, honest stock urgency, trust badges and one-click checkout — native in Elementor.', MWFE_TEXT_DOMAIN ) ); ?>
 
 			<div class="mwfe-grid mwfe-grid-4">
 				<div class="mwfe-card mwfe-stat">
@@ -102,11 +102,50 @@ class MWFE_Dashboard {
 				</div>
 			</div>
 
+			<?php if ( $has_woo ) : ?>
+				<?php
+				$stats          = MWFE_Stats::month();
+				$stats_totals   = MWFE_Stats::month_totals();
+				$click_widgets  = array( 'mwfe-sticky-add-to-cart', 'mwfe-buy-now', 'mwfe-frequently-bought' );
+				?>
+				<h2 class="mwfe-section-title"><?php esc_html_e( 'This month on your store', MWFE_TEXT_DOMAIN ); ?></h2>
+				<p class="mwfe-section-sub"><?php esc_html_e( 'Proof the widgets are working: how many shoppers saw each widget, and how many clicked its buy action. Counted locally, on your site only — these numbers never leave your store.', MWFE_TEXT_DOMAIN ); ?></p>
+				<div class="mwfe-card">
+					<?php if ( 0 === $stats_totals['views'] && 0 === $stats_totals['clicks'] ) : ?>
+						<p style="margin:0;"><?php esc_html_e( 'Nothing counted yet this month. Counters start the first time a shopper sees one of your widgets — views are counted when a widget really scrolls into view, not when the page loads.', MWFE_TEXT_DOMAIN ); ?></p>
+					<?php else : ?>
+						<table class="mwfe-stats-table">
+							<thead>
+								<tr>
+									<th><?php esc_html_e( 'Widget', MWFE_TEXT_DOMAIN ); ?></th>
+									<th class="mwfe-stats-num"><?php esc_html_e( 'Views', MWFE_TEXT_DOMAIN ); ?></th>
+									<th class="mwfe-stats-num"><?php esc_html_e( 'Clicks', MWFE_TEXT_DOMAIN ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $conv as $key => $def ) : ?>
+									<tr>
+										<td><?php echo esc_html( $def['title'] ); ?></td>
+										<td class="mwfe-stats-num"><?php echo esc_html( number_format_i18n( $stats[ $key ]['views'] ) ); ?></td>
+										<td class="mwfe-stats-num"><?php echo in_array( $key, $click_widgets, true ) ? esc_html( number_format_i18n( $stats[ $key ]['clicks'] ) ) : '—'; ?></td>
+									</tr>
+								<?php endforeach; ?>
+								<tr class="mwfe-stats-total">
+									<td><?php esc_html_e( 'Total', MWFE_TEXT_DOMAIN ); ?></td>
+									<td class="mwfe-stats-num"><?php echo esc_html( number_format_i18n( $stats_totals['views'] ) ); ?></td>
+									<td class="mwfe-stats-num"><?php echo esc_html( number_format_i18n( $stats_totals['clicks'] ) ); ?></td>
+								</tr>
+							</tbody>
+						</table>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
 			<h2 class="mwfe-section-title"><?php esc_html_e( 'Conversion widgets', MWFE_TEXT_DOMAIN ); ?></h2>
 			<p class="mwfe-section-sub"><?php esc_html_e( 'Drop them onto any product page in Elementor. Each one reads the product on the page — no configuration, no shortcodes.', MWFE_TEXT_DOMAIN ); ?></p>
 
 			<?php if ( ! $has_woo ) : ?>
-				<div class="mwfe-note"><?php esc_html_e( 'WooCommerce is not active, so the conversion widgets are paused. Activate WooCommerce and these five widgets appear in the Elementor panel, in the “Majestic WooCommerce” category.', MWFE_TEXT_DOMAIN ); ?></div>
+				<div class="mwfe-note"><?php esc_html_e( 'WooCommerce is not active, so the conversion widgets are paused. Activate WooCommerce and these nine widgets appear in the Elementor panel, in the “Majestic WooCommerce” category.', MWFE_TEXT_DOMAIN ); ?></div>
 			<?php endif; ?>
 
 			<div class="mwfe-grid mwfe-grid-3">
@@ -136,7 +175,7 @@ class MWFE_Dashboard {
 				</div>
 				<div class="mwfe-card">
 					<h2><?php esc_html_e( 'Widget manager', MWFE_TEXT_DOMAIN ); ?></h2>
-					<p><?php esc_html_e( 'Five widgets, one switch each. Turn off what you do not use — a disabled widget disappears from the Elementor panel and its code never loads, so your pages stay light.', MWFE_TEXT_DOMAIN ); ?></p>
+					<p><?php esc_html_e( 'Nine widgets, one switch each. Turn off what you do not use — a disabled widget disappears from the Elementor panel and its code never loads, so your pages stay light.', MWFE_TEXT_DOMAIN ); ?></p>
 					<div class="mwfe-card-foot">
 						<a class="mwfe-btn mwfe-btn-ghost" href="<?php echo esc_url( admin_url( 'admin.php?page=mwfe-widgets' ) ); ?>"><?php esc_html_e( 'Manage the widgets', MWFE_TEXT_DOMAIN ); ?></a>
 					</div>
@@ -162,10 +201,46 @@ class MWFE_Dashboard {
 					<p><?php esc_html_e( 'A 5-star review on WordPress.org helps other merchants find the plugin and keeps the free widgets coming.', MWFE_TEXT_DOMAIN ); ?></p>
 					<div class="mwfe-card-foot">
 						<a class="mwfe-btn" href="<?php echo esc_url( MWFE_Admin::review_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Leave a review', MWFE_TEXT_DOMAIN ); ?></a>
+						<a class="mwfe-btn mwfe-btn-ghost" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'mwfe_review_action', 'choice' => 'done' ), admin_url( 'admin-post.php' ) ), 'mwfe_review_action' ) ); ?>"><?php esc_html_e( 'Already reviewed', MWFE_TEXT_DOMAIN ); ?></a>
 						<a class="mwfe-btn mwfe-btn-ghost" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'mwfe_review_action', 'choice' => 'never' ), admin_url( 'admin-post.php' ) ), 'mwfe_review_action' ) ); ?>"><?php esc_html_e( 'Don’t ask again', MWFE_TEXT_DOMAIN ); ?></a>
 					</div>
 				</div>
 			<?php endif; ?>
+
+			<?php
+			// Opt-in usage sharing (2.2): one card, three honest states.
+			// Nothing is sent — and no report is even scheduled — until
+			// the admin clicks "Yes, count me in" here or in the wizard.
+			$telemetry = MWFE_Telemetry::state();
+			?>
+			<div class="mwfe-card" style="margin-top:16px;">
+				<h2><?php esc_html_e( 'Help improve Majestic — optional and anonymous', MWFE_TEXT_DOMAIN ); ?></h2>
+				<?php if ( 'yes' === $telemetry['consent'] ) : ?>
+					<p>
+						<?php esc_html_e( 'Anonymous usage sharing is ON. Once a week, Majestic sends one small report containing only:', MWFE_TEXT_DOMAIN ); ?>
+						<?php echo esc_html( MWFE_Telemetry::describe_payload() ); ?>.
+						<?php
+						if ( ! empty( $telemetry['last_ping'] ) ) {
+							echo esc_html( sprintf( __( 'Last report sent %s.', MWFE_TEXT_DOMAIN ), date_i18n( get_option( 'date_format' ), (int) $telemetry['last_ping'] ) ) );
+						}
+						?>
+					</p>
+					<div class="mwfe-card-foot">
+						<a class="mwfe-btn mwfe-btn-ghost" href="<?php echo esc_url( MWFE_Admin::telemetry_url( 'disable' ) ); ?>"><?php esc_html_e( 'Switch off', MWFE_TEXT_DOMAIN ); ?></a>
+					</div>
+				<?php elseif ( 'no' === $telemetry['consent'] ) : ?>
+					<p><?php esc_html_e( 'Anonymous usage sharing is off — no report is ever sent from this site. You can switch it on at any time: it sends only the plugin version, your WordPress and WooCommerce versions, and which of the nine widgets are switched on.', MWFE_TEXT_DOMAIN ); ?></p>
+					<div class="mwfe-card-foot">
+						<a class="mwfe-btn mwfe-btn-ghost" href="<?php echo esc_url( MWFE_Admin::telemetry_url( 'enable' ) ); ?>"><?php esc_html_e( 'Switch on', MWFE_TEXT_DOMAIN ); ?></a>
+					</div>
+				<?php else : ?>
+					<p><?php esc_html_e( 'Majestic is built by a small independent team, and honest numbers beat guesses: if you allow it, this site sends ONE anonymous report per week containing only the plugin version, your WordPress and WooCommerce versions, and which of the nine widgets are switched on. Nothing else — no store name or address, no products, no orders, no customers, no personal data. The report carries a random installation id that is not linked to you, and switching this off later stops every future report.', MWFE_TEXT_DOMAIN ); ?></p>
+					<div class="mwfe-card-foot">
+						<a class="mwfe-btn" href="<?php echo esc_url( MWFE_Admin::telemetry_url( 'enable' ) ); ?>"><?php esc_html_e( 'Yes, count me in', MWFE_TEXT_DOMAIN ); ?></a>
+						<a class="mwfe-btn mwfe-btn-ghost" href="<?php echo esc_url( MWFE_Admin::telemetry_url( 'disable' ) ); ?>"><?php esc_html_e( 'No thanks', MWFE_TEXT_DOMAIN ); ?></a>
+					</div>
+				<?php endif; ?>
+			</div>
 		</div>
 		<?php
 	}
@@ -181,8 +256,12 @@ class MWFE_Dashboard {
 			'mwfe-sticky-add-to-cart' => 'dashicons-cart',
 			'mwfe-sale-countdown'     => 'dashicons-clock',
 			'mwfe-low-stock'          => 'dashicons-warning',
+			'mwfe-free-shipping'      => 'dashicons-car',
+			'mwfe-frequently-bought'  => 'dashicons-products',
+			'mwfe-estimated-delivery' => 'dashicons-calendar-alt',
 			'mwfe-trust-badges'       => 'dashicons-lock',
 			'mwfe-buy-now'            => 'dashicons-yes-alt',
+			'mwfe-recently-viewed'    => 'dashicons-visibility',
 		);
 		return $map[ $key ] ?? 'dashicons-admin-generic';
 	}

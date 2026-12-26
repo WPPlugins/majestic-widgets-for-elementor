@@ -52,6 +52,33 @@ class MWFE_Widget_Manager {
 				'class'       => 'MWFE_Widget_Low_Stock',
 				'requires'    => 'woocommerce',
 			),
+			'mwfe-free-shipping'      => array(
+				'title'       => __( 'Free Shipping Progress Bar', MWFE_TEXT_DOMAIN ),
+				'description' => __( '“You’re €X away from free shipping” with a live progress bar — the threshold is read from your WooCommerce shipping settings.', MWFE_TEXT_DOMAIN ),
+				'icon'        => 'eicon-cart-solid',
+				'hero'        => false,
+				'file'        => 'widgets/conversion/class-mwfe-widget-free-shipping.php',
+				'class'       => 'MWFE_Widget_Free_Shipping',
+				'requires'    => 'woocommerce',
+			),
+			'mwfe-frequently-bought'  => array(
+				'title'       => __( 'Frequently Bought Together', MWFE_TEXT_DOMAIN ),
+				'description' => __( '“Customers also buy” with checkboxes, a live total and one grouped add to cart — suggestions come from your WooCommerce cross-sells.', MWFE_TEXT_DOMAIN ),
+				'icon'        => 'eicon-products',
+				'hero'        => false,
+				'file'        => 'widgets/conversion/class-mwfe-widget-frequently-bought.php',
+				'class'       => 'MWFE_Widget_Frequently_Bought',
+				'requires'    => 'woocommerce',
+			),
+			'mwfe-estimated-delivery' => array(
+				'title'       => __( 'Estimated Delivery Date', MWFE_TEXT_DOMAIN ),
+				'description' => __( '“Order within 3 h 12 — get it by Friday.” The date is computed from your order cutoff, transit days and working days.', MWFE_TEXT_DOMAIN ),
+				'icon'        => 'eicon-date',
+				'hero'        => false,
+				'file'        => 'widgets/conversion/class-mwfe-widget-estimated-delivery.php',
+				'class'       => 'MWFE_Widget_Estimated_Delivery',
+				'requires'    => 'woocommerce',
+			),
 			'mwfe-trust-badges'       => array(
 				'title'       => __( 'Trust & Payment Badges', MWFE_TEXT_DOMAIN ),
 				'description' => __( 'Payment icons and trust items (secure checkout, shipping, returns) that reassure at the buy moment.', MWFE_TEXT_DOMAIN ),
@@ -70,11 +97,20 @@ class MWFE_Widget_Manager {
 				'class'       => 'MWFE_Widget_Buy_Now',
 				'requires'    => 'woocommerce',
 			),
+			'mwfe-recently-viewed'    => array(
+				'title'       => __( 'Recently Viewed Products', MWFE_TEXT_DOMAIN ),
+				'description' => __( 'A carousel of the products each visitor just looked at, so they find their way back — stored in their own browser, no account needed.', MWFE_TEXT_DOMAIN ),
+				'icon'        => 'eicon-eye',
+				'hero'        => false,
+				'file'        => 'widgets/conversion/class-mwfe-widget-recently-viewed.php',
+				'class'       => 'MWFE_Widget_Recently_Viewed',
+				'requires'    => 'woocommerce',
+			),
 		);
 	}
 
 	/**
-	 * All widgets: the 5 conversion widgets.
+	 * All widgets: the 9 conversion widgets.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */

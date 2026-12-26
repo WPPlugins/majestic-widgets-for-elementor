@@ -276,7 +276,7 @@ abstract class MWFE_Widget_Base extends \Elementor\Widget_Base {
 			return;
 		}
 
-		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
+		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"' . MWFE_Stats::view_attr( $this->get_name() ) . '>';
 		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget output, escaped per-field inside mwfe_render_content().
 		echo '</div>';
 	}

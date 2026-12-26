@@ -99,6 +99,13 @@
 			});
 			return map;
 		}
+		function wizardTelemetry() {
+			// Opt-in usage sharing (2.2): '1' only when the step-4
+			// checkbox is ticked; the server honours '1' as consent
+			// and ignores anything else.
+			var box = document.querySelector('[data-mwfe-wizard-telemetry]');
+			return box && box.checked ? '1' : '0';
+		}
 		document.querySelectorAll('[data-mwfe-next]').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				var n = parseInt(btn.getAttribute('data-mwfe-next'), 10);
@@ -112,7 +119,7 @@
 		document.querySelectorAll('[data-mwfe-finish]').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				btn.disabled = true;
-				post({ action: 'mwfe_wizard_save', widgets: wizardWidgetStates(), complete: '1' }).then(function () {
+				post({ action: 'mwfe_wizard_save', widgets: wizardWidgetStates(), complete: '1', telemetry: wizardTelemetry() }).then(function () {
 					window.location.href = 'admin.php?page=mwfe-dashboard';
 				}).catch(function () {
 					window.location.href = 'admin.php?page=mwfe-dashboard';

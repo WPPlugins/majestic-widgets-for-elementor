@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Majestic Widgets for Elementor – Sticky Add to Cart & Countdown Timer for WooCommerce
+ * Plugin Name:       Majestic Widgets for Elementor – Sticky Add to Cart, Frequently Bought Together & Conversion Widgets for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/majestic-widgets-for-elementor/
- * Description:       Conversion widgets for Elementor and WooCommerce: a sticky add to cart bar that keeps the buy button on screen, a sale countdown timer linked to your WooCommerce sale dates, low stock alerts, trust badges and a Buy Now button.
- * Version:           2.0.3
+ * Description:       Conversion widgets for Elementor and WooCommerce: a sticky add to cart bar that keeps the buy button on screen, frequently bought together with one grouped add to cart, a sale countdown timer linked to your WooCommerce sale dates, an estimated delivery date computed from your shipping rules, low stock alerts, a free shipping progress bar, trust badges, a Buy Now button and a recently viewed products carousel.
+ * Version:           2.3.0
  * Author:            the_majestic_widgets
  * Author URI:        https://profiles.wordpress.org/majesticwidgets/
  * License:           GPLv3
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'MWFE_VERSION', '2.0.3' );
+define( 'MWFE_VERSION', '2.3.0' );
 define( 'MWFE_FILE', __FILE__ );
 define( 'MWFE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MWFE_URL', plugin_dir_url( __FILE__ ) );
@@ -53,6 +53,20 @@ function mwfe_activate_plugin() {
 register_activation_hook( __FILE__, 'mwfe_activate_plugin' );
 
 /**
+ * Deactivation: stop the opt-in telemetry clock (consent itself is
+ * kept, so a reactivation resumes where the admin left it; the class
+ * is loaded inline because deactivation can run before plugins_loaded
+ * in some contexts — the require is idempotent).
+ */
+function mwfe_deactivate_plugin() {
+	if ( ! class_exists( 'MWFE_Telemetry' ) ) {
+		require_once MWFE_PATH . 'includes/class-mwfe-telemetry.php';
+	}
+	MWFE_Telemetry::on_deactivation();
+}
+register_deactivation_hook( __FILE__, 'mwfe_deactivate_plugin' );
+
+/**
  * Boot the plugin: the WooCommerce conversion layer (widgets, admin,
  * wizard), loaded once Elementor is available.
  */
@@ -60,7 +74,9 @@ function mwfe_init_plugin() {
 	load_plugin_textdomain( MWFE_TEXT_DOMAIN, false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 
 	require_once MWFE_PATH . 'includes/class-mwfe-helpers.php';
+	require_once MWFE_PATH . 'includes/class-mwfe-stats.php';
 	require_once MWFE_PATH . 'includes/class-mwfe-widget-manager.php';
+	require_once MWFE_PATH . 'includes/class-mwfe-telemetry.php';
 	require_once MWFE_PATH . 'includes/class-mwfe-plugin.php';
 
 	MWFE_Plugin::instance();

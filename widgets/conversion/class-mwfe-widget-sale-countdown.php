@@ -2,13 +2,16 @@
 /**
  * Sale Countdown Timer widget.
  *
- * Three modes:
+ * Four modes:
  *  - "auto" (the wedge): reads the product's own WooCommerce sale dates —
  *    the merchant types nothing; the countdown appears when a sale is
  *    scheduled and counts to its end.
  *  - "manual": a fixed date chosen in the widget.
  *  - "evergreen": a per-visitor deadline stored in the visitor's browser
  *    (e.g. "ends in 12 hours"), optionally restarting after expiry.
+ *  - "shipping" (2.1): a daily order cutoff in the store timezone —
+ *    "Order within HH:MM:SS, get it by {day}" — with a delivery offset
+ *    that skips the merchant's non-working days.
  *
  * @package MajesticWidgets
  */
@@ -35,7 +38,7 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 	}
 
 	public function get_keywords() {
-		return array_merge( parent::get_keywords(), array( 'countdown', 'timer', 'sale', 'countdown timer', 'urgency', 'offer' ) );
+		return array_merge( parent::get_keywords(), array( 'countdown', 'timer', 'sale', 'countdown timer', 'urgency', 'offer', 'shipping', 'delivery', 'cutoff', 'order by' ) );
 	}
 
 	public function get_style_depends() {
@@ -64,6 +67,7 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 					'auto'      => __( 'Automatic — the product’s WooCommerce sale dates (recommended)', MWFE_TEXT_DOMAIN ),
 					'manual'    => __( 'Manual date', MWFE_TEXT_DOMAIN ),
 					'evergreen' => __( 'Evergreen — per-visitor deadline', MWFE_TEXT_DOMAIN ),
+					'shipping'  => __( 'Shipping deadline — daily order cutoff', MWFE_TEXT_DOMAIN ),
 				),
 			)
 		);
@@ -124,6 +128,83 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 					'always' => __( 'Restart a fresh deadline', MWFE_TEXT_DOMAIN ),
 				),
 				'condition' => array( 'mode' => 'evergreen' ),
+			)
+		);
+
+		$this->add_control(
+			'ship_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'Shipping deadline: the countdown runs to your daily order cutoff (store timezone). Orders placed before the cutoff count for that day; the delivery day is the cutoff day plus your offset, counted in working days only. Example: cutoff 16:00, offset 2, weekends off — an order on Friday at 15:00 shows “get it by Tuesday”.', MWFE_TEXT_DOMAIN ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+				'condition'       => array( 'mode' => 'shipping' ),
+			)
+		);
+
+		$this->add_control(
+			'ship_cutoff',
+			array(
+				'label'       => __( 'Daily order cutoff (24h, store time)', MWFE_TEXT_DOMAIN ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '16:00',
+				'placeholder' => '16:00',
+				'description' => __( 'Format HH:MM, in your store timezone (Settings → General).', MWFE_TEXT_DOMAIN ),
+				'condition'   => array( 'mode' => 'shipping' ),
+			)
+		);
+
+		$this->add_control(
+			'ship_days',
+			array(
+				'label'       => __( 'Delivery offset (days after the order day)', MWFE_TEXT_DOMAIN ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 2,
+				'min'         => 0,
+				'max'         => 30,
+				'description' => __( 'Non-working days below are skipped: the delivery day is pushed to the next working day.', MWFE_TEXT_DOMAIN ),
+				'condition'   => array( 'mode' => 'shipping' ),
+			)
+		);
+
+		$this->add_control(
+			'ship_excluded_weekdays',
+			array(
+				'label'       => __( 'Non-working days (warehouse closed)', MWFE_TEXT_DOMAIN ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'default'     => array( '0', '6' ),
+				'options'     => array(
+					'1' => __( 'Monday', MWFE_TEXT_DOMAIN ),
+					'2' => __( 'Tuesday', MWFE_TEXT_DOMAIN ),
+					'3' => __( 'Wednesday', MWFE_TEXT_DOMAIN ),
+					'4' => __( 'Thursday', MWFE_TEXT_DOMAIN ),
+					'5' => __( 'Friday', MWFE_TEXT_DOMAIN ),
+					'6' => __( 'Saturday', MWFE_TEXT_DOMAIN ),
+					'0' => __( 'Sunday', MWFE_TEXT_DOMAIN ),
+				),
+				'description' => __( 'Days when orders are neither dispatched nor delivered. Leave empty if you work 7 days a week.', MWFE_TEXT_DOMAIN ),
+				'condition'   => array( 'mode' => 'shipping' ),
+			)
+		);
+
+		$this->add_control(
+			'ship_before',
+			array(
+				'label'     => __( 'Text before the timer', MWFE_TEXT_DOMAIN ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => __( 'Order within', MWFE_TEXT_DOMAIN ),
+				'condition' => array( 'mode' => 'shipping' ),
+			)
+		);
+
+		$this->add_control(
+			'ship_after',
+			array(
+				'label'       => __( 'Text after the timer', MWFE_TEXT_DOMAIN ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Get it by {day}', MWFE_TEXT_DOMAIN ),
+				'description' => __( '{day} is replaced by the delivery day, e.g. “Wednesday 30 December”.', MWFE_TEXT_DOMAIN ),
+				'condition'   => array( 'mode' => 'shipping' ),
 			)
 		);
 
@@ -318,6 +399,68 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 	}
 
 	/**
+	 * Compute the shipping deadline for "shipping" mode.
+	 *
+	 * Rules (store timezone):
+	 *  - the target is today's cutoff if it is still ahead, otherwise the
+	 *    next day's; a cutoff day that is a non-working day rolls forward
+	 *    to the next working day,
+	 *  - the delivery day is the cutoff day plus the offset, counted in
+	 *    working days only: each step forward lands on a working day
+	 *    (offset 2 from a Friday dispatch = Tuesday, weekends excluded),
+	 *
+	 * @param array    $settings Widget settings.
+	 * @param int|null $now      Timestamp (default: now) — a parameter so
+	 *                           the computation is testable.
+	 * @return array{target:int, delivery:int, delivery_label:string}
+	 */
+	public static function shipping_deadline( $settings, $now = null ) {
+		$now = null === $now ? time() : (int) $now;
+		$tz  = function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
+
+		$cutoff = isset( $settings['ship_cutoff'] ) ? trim( (string) $settings['ship_cutoff'] ) : '16:00';
+		if ( ! preg_match( '/^([01]?\d|2[0-3]):([0-5]\d)$/', $cutoff, $m ) ) {
+			$m = array( null, '16', '00' );
+		}
+		$excluded = array();
+		foreach ( (array) ( $settings['ship_excluded_weekdays'] ?? array( '0', '6' ) ) as $day ) {
+			$day = (int) $day;
+			if ( $day >= 0 && $day <= 6 ) {
+				$excluded[] = $day;
+			}
+		}
+		$excluded = array_values( array_unique( $excluded ) );
+		if ( count( $excluded ) >= 7 ) {
+			$excluded = array(); // Excluding every day can never resolve.
+		}
+		$offset = isset( $settings['ship_days'] ) ? max( 0, (int) $settings['ship_days'] ) : 2;
+
+		$local     = ( new \DateTimeImmutable( '@' . $now ) )->setTimezone( $tz );
+		$candidate = $local->setTime( (int) $m[1], (int) $m[2], 0 );
+		if ( $candidate <= $local ) {
+			$candidate = $candidate->modify( '+1 day' );
+		}
+		while ( in_array( (int) $candidate->format( 'w' ), $excluded, true ) ) {
+			$candidate = $candidate->modify( '+1 day' );
+		}
+
+		$delivery = $candidate;
+		for ( $i = 0; $i < $offset; $i++ ) {
+			$delivery = $delivery->modify( '+1 day' );
+			while ( in_array( (int) $delivery->format( 'w' ), $excluded, true ) ) {
+				$delivery = $delivery->modify( '+1 day' );
+			}
+		}
+
+		$delivery_ts = $delivery->getTimestamp();
+		return array(
+			'target'         => $candidate->getTimestamp(),
+			'delivery'       => $delivery_ts,
+			'delivery_label' => function_exists( 'date_i18n' ) ? date_i18n( 'l j F', $delivery_ts ) : $delivery->format( 'l j F' ),
+		);
+	}
+
+	/**
 	 * Resolve the countdown target for the current settings.
 	 *
 	 * @param array            $settings Settings.
@@ -326,6 +469,16 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 	 */
 	public function resolve_target( $settings, $product ) {
 		$mode = $settings['mode'] ?? 'auto';
+
+		if ( 'shipping' === $mode ) {
+			$info = self::shipping_deadline( $settings );
+			return array(
+				'target'         => $info['target'],
+				'evergreen'      => 0,
+				'reason'         => 'shipping',
+				'delivery_label' => $info['delivery_label'],
+			);
+		}
 
 		if ( 'manual' === $mode ) {
 			$raw = $settings['manual_date'] ?? '';
@@ -422,6 +575,22 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 		$storage_key  = 'mwfe_ev_' . $this->get_id() . '_' . ( $product ? $product->get_id() : '0' );
 		$heading      = $settings['heading_text'] ?? '';
 
+		// Shipping mode: its own before/after texts replace the sale heading.
+		$is_shipping = 'shipping' === ( $settings['mode'] ?? 'auto' );
+		$after_html  = '';
+		if ( $is_shipping ) {
+			$before = trim( (string) ( $settings['ship_before'] ?? '' ) );
+			$heading = '' !== $before ? $before : __( 'Order within', MWFE_TEXT_DOMAIN );
+			$after   = trim( (string) ( $settings['ship_after'] ?? '' ) );
+			if ( '' === $after ) {
+				$after = __( 'Get it by {day}', MWFE_TEXT_DOMAIN );
+			}
+			$after_text = str_replace( '{day}', $info['delivery_label'] ?? '', $after );
+			if ( '' !== trim( $after_text ) ) {
+				$after_html = '<span class="mwfe-countdown-after">' . esc_html( $after_text ) . '</span>';
+			}
+		}
+
 		$attrs = ' data-mwfe-countdown'
 			. ' data-target="' . esc_attr( null !== $target ? $target : 0 ) . '"'
 			. ' data-evergreen-hours="' . esc_attr( $info['evergreen'] ) . '"'
@@ -458,6 +627,7 @@ class MWFE_Widget_Sale_Countdown extends MWFE_Widget_Base {
 					</span>
 				<?php endif; ?>
 			<?php endif; ?>
+			<?php echo $after_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_html above. ?>
 		</div>
 		<?php
 	}
