@@ -4,7 +4,7 @@ Tags: sticky add to cart, frequently bought together, countdown timer, estimated
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
@@ -27,76 +27,85 @@ Below: what each widget does, the settings that matter, and a short video of eac
 
 = Sticky Add to Cart =
 
+Watch it in action:
+
+https://youtu.be/OZ8IxrjuVtM
+
 On a phone, a product page is long — photos, description, reviews — and the Add to Cart button scrolls out of view in the first seconds. This widget adds a fixed bar (top or bottom of the screen) that appears the moment the main buy button scrolls away, and stays there: product image, title, live price, variation selector, quantity and an add to cart button that works without reloading the page. Your buy button is never more than a thumb away.
 
 Main settings: bar position (top or bottom), show it on mobile, desktop or both, hide it on the cart and checkout pages, and display rules per device, category, tag or stock state.
-
-Watch it in action: https://youtu.be/OZ8IxrjuVtM
-
 = Frequently Bought Together =
+
+Watch it in action:
+
+https://youtu.be/kKsE8NTXAt8
 
 "Complete your order": the products a shopper is most likely to want with this one, each with a checkbox, a live bundle total, and ONE button that adds everything ticked to the cart at once. It is the classic marketplace bundle block, built for WooCommerce — and the total updates live as boxes are ticked and unticked.
 
 Main settings: where the suggestions come from — Automatic (the product's cross-sells first, then its up-sells, then the best sellers of its category), a hand-picked manual list, or cross-sells only. Only products that can really be bought directly get a checkbox; variable companions are never added wrongly.
-
-Watch it in action: https://youtu.be/kKsE8NTXAt8
-
 = Sale Countdown Timer =
+
+Watch it in action:
+
+https://youtu.be/0DJJpoRBhcI
 
 A sale with no visible deadline is a sale people postpone. This timer counts down to the end of your product's sale — and in Automatic mode there is nothing to set up at all: schedule the sale in WooCommerce and the countdown reads the sale end date by itself, appears when the sale starts and disappears when it ends.
 
 Main settings: four modes — Automatic (your WooCommerce sale dates), Manual (a fixed date you type), Evergreen (a per-visitor timer that restarts for each new visitor, for landing pages and launches) and Shipping deadline ("Order within 04:12:36 — get it by Tuesday", from a daily order cutoff and a delivery offset in working days, skipping the days you never ship).
-
-Watch it in action: https://youtu.be/0DJJpoRBhcI
-
 = Estimated Delivery Date =
+
+Watch it in action:
+
+https://youtu.be/45y_0A-Rx1s
 
 Shoppers buy more easily when they know when the parcel arrives. This widget turns your shipping rules into a clear promise on the product page: "Order within 41:47:25 — get it between Wednesday 30 December and Friday 1 January." The countdown to your daily cutoff is live; past the cutoff, the promise rolls to the next working day by itself — no daily edits, no wrong dates after a weekend.
 
 Main settings: the daily order cutoff time, the transit time in working days, and the days of the week you never ship (weekends by default). Everything is computed in your store's timezone and shown in your locale's date format.
-
-Watch it in action: https://youtu.be/45y_0A-Rx1s
-
 = Low Stock Alert =
+
+Watch it in action:
+
+https://youtu.be/jxp6-mixTlo
 
 When stock runs low, saying so sells — but only if it is true. This widget shows "Only X left in stock" with a shrinking stock bar, driven by your real WooCommerce inventory. It appears only when the quantity drops below your threshold, and stays hidden while stock is healthy, so it never cries wolf.
 
 Main settings: the low-stock threshold (5 by default) and the alert text.
-
-Watch it in action: https://youtu.be/jxp6-mixTlo
-
 = Free Shipping Progress Bar =
+
+Watch it in action:
+
+https://youtu.be/8gl40D6ljxI
 
 Shoppers spend more when free shipping is within reach — but only if they can see the target. This bar spells it out: "You're 12,53 € away from free shipping", with a progress bar that fills live as the cart grows and celebrates when the threshold is reached. Drop it on the cart page, the shop, or any product page.
 
 Main settings: the threshold is read automatically from your WooCommerce shipping settings (the lowest minimum order amount among your Free Shipping methods); a manual value can replace it or serve as fallback. If your store has no free-shipping minimum and no manual value, the widget stays hidden rather than inventing a number.
-
-Watch it in action: https://youtu.be/8gl40D6ljxI
-
 = Recently Viewed Products =
+
+Watch it in action:
+
+https://youtu.be/r6kyXxdytxc
 
 Every big marketplace trains shoppers to expect this: "the products you looked at". This widget shows each visitor their own history — the products they already opened, most recent first, with image, price and an optional quick add button — so a hesitating shopper finds their way back in one click. The history lives in a cookie in the visitor's own browser (up to 12 products, 30 days); nothing is stored on your server, no account is needed, and first-time visitors simply see nothing.
 
 Main settings: carousel or grid layout, how many products to show, and the optional quick add button.
-
-Watch it in action: https://youtu.be/r6kyXxdytxc
-
 = Trust & Payment Badges =
+
+Watch it in action:
+
+https://youtu.be/DvLBINE0U6Y
 
 Right before paying, shoppers hesitate: is this store secure, how fast is delivery, what if it does not fit? This widget puts the answers next to the buy button: trust items you can edit (secure checkout, fast shipping, easy returns) and the payment brands you accept — Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay — drawn as clean badges, with nothing to upload.
 
 Main settings: which payment marks to show, and the text of each trust item.
-
-Watch it in action: https://youtu.be/DvLBINE0U6Y
-
 = Buy Now =
+
+Watch it in action:
+
+https://youtu.be/Wfd4pEnz2GM
 
 Every extra step between "I want it" and the checkout costs sales. The Buy Now button removes them: one click adds the product to the cart and takes the shopper straight to checkout. It handles variations and quantities like the standard WooCommerce button, and it is made for single-product offers and landing pages.
 
 Main settings: redirect straight to checkout, and an optional "empty the cart first" mode for one-product funnels. Style it like any Elementor button.
-
-Watch it in action: https://youtu.be/Wfd4pEnz2GM
-
 = Also included =
 
 **Free product page templates.** Three ready-made product pages (Essential, Fashion, Flash Sale) built with these widgets, importable in one click from Majestic → Templates — the fastest way to a product page that sells.
@@ -179,6 +188,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 9. Recently Viewed Products: the visitor's own history with product names and prices — here an iPhone and an Echo Dot they had just opened.
 
 == Changelog ==
+
+= 2.3.3 =
+* Fix: the nine widget videos are now embedded as players in the description below (they previously appeared as plain links).
 
 = 2.3.2 =
 * Listing refresh only — no code changes. The description is rewritten around the nine widgets: one clear section per widget, in plain language, each with its main settings and a short "Watch it in action" video filmed on a real store.
