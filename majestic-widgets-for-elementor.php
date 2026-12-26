@@ -3,7 +3,7 @@
  * Plugin Name:       Majestic Widgets for Elementor – Sticky Add to Cart, Frequently Bought Together & Conversion Widgets for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/majestic-widgets-for-elementor/
  * Description:       Conversion widgets for Elementor and WooCommerce: a sticky add to cart bar that keeps the buy button on screen, frequently bought together with one grouped add to cart, a sale countdown timer linked to your WooCommerce sale dates, an estimated delivery date computed from your shipping rules, low stock alerts, a free shipping progress bar, trust badges, a Buy Now button and a recently viewed products carousel.
- * Version:           2.3.1
+ * Version:           2.3.2
  * Author:            the_majestic_widgets
  * Author URI:        https://profiles.wordpress.org/majesticwidgets/
  * License:           GPLv3
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'MWFE_VERSION', '2.3.1' );
+define( 'MWFE_VERSION', '2.3.2' );
 define( 'MWFE_FILE', __FILE__ );
 define( 'MWFE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MWFE_URL', plugin_dir_url( __FILE__ ) );

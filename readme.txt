@@ -4,7 +4,7 @@ Tags: sticky add to cart, frequently bought together, countdown timer, estimated
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 WC requires at least: 7.0
 WC tested up to: 11.4
 Elementor tested up to: 4.4.4
@@ -15,61 +15,97 @@ Conversion widgets for WooCommerce in Elementor: sticky add to cart, frequently 
 
 == Description ==
 
-<!-- VIDEO_URL_A_REMPLACER -->
+https://youtu.be/kKsE8NTXAt8
 
-**WooCommerce conversion widgets for Elementor — starting with the two that matter most: a sticky add to cart bar and a countdown timer.** Your product pages have a mobile problem. On a phone, a product page is long — photos, description, reviews — and the Add to Cart button scrolls out of view in the first seconds. Most mobile visitors never see it again. Majestic Widgets fixes that with the conversion widgets Elementor does not give you — a sticky add to cart bar that follows the scroll, a sale countdown timer synced to each product, a free shipping progress bar, low stock alerts, trust badges and a Buy Now button — built natively for the editor: drag, drop, style, done. No shortcodes, no code.
+**Nine WooCommerce conversion widgets for Elementor — the buy button that never scrolls away, the bundle that builds itself, the delivery promise that is always right.**
 
-Every widget reads the store automatically. The countdown timer uses your product's own WooCommerce sale dates. The stock alert uses your real stock quantity. The free shipping bar reads its threshold from your WooCommerce shipping settings and follows the visitor's real cart. The sticky add to cart bar mirrors the product — image, price, variations, quantity — and follows the scroll. And since 2.1, the dashboard shows you the proof: how many shoppers saw each widget this month, and how many clicked — counted locally, in your own database.
+If you sell with WooCommerce and build your product pages in Elementor, you know the problem: Elementor gives you design, but not the small widgets that actually close a sale. So stores end up installing five or six single-purpose plugins — one for a sticky add to cart bar, one for a countdown, one for a shipping bar — each with its own settings screen, its own weight, its own updates.
 
-= Sticky Add to Cart Bar for Elementor & WooCommerce =
+Majestic Widgets replaces all of that with one pack of nine widgets, built natively for the Elementor editor: drag, drop, style, done. No shortcodes, no code. Every widget reads your real store data by itself — your sale dates, your stock quantities, your shipping settings, your visitor's cart and history — so there is nothing to keep in sync by hand. A 4-step setup wizard gets you from activation to a selling product page in about two minutes, and three free ready-made product page templates are included.
 
-A fixed bar (top or bottom) that appears when the main buy button scrolls out of view: product image, title, live price, variation selector, quantity and an AJAX add to cart button that never reloads the page. Built for mobile product pages, fully styleable, hideable on cart & checkout, with a per-page display-rules engine (devices, visitors, categories, tags, stock state).
+Below: what each widget does, the settings that matter, and a short video of each one in action on a real store.
 
-= Sale Countdown Timer linked to WooCommerce sale dates =
+= Sticky Add to Cart =
 
-Set a sale price and an end date on your product — the sales countdown timer appears on its own and counts down to the end of the sale. Nothing to type, nothing to keep in sync: no separate WooCommerce countdown plugin, no second calendar to maintain. Manual dates and an evergreen per-visitor mode are included for landing pages and launches.
+On a phone, a product page is long — photos, description, reviews — and the Add to Cart button scrolls out of view in the first seconds. This widget adds a fixed bar (top or bottom of the screen) that appears the moment the main buy button scrolls away, and stays there: product image, title, live price, variation selector, quantity and an add to cart button that works without reloading the page. Your buy button is never more than a thumb away.
 
-New in 2.1, a fourth mode turns the same widget into a **shipping deadline**: "Order within 04:12:36 — get it by Tuesday". Set your daily order cutoff and a delivery offset; non-working days (weekends, or any days you pick) are skipped automatically, in your store timezone.
+Main settings: bar position (top or bottom), show it on mobile, desktop or both, hide it on the cart and checkout pages, and display rules per device, category, tag or stock state.
 
-= Low Stock Alert =
-
-"Only X left in stock" with a shrinking stock bar, driven by the real WooCommerce inventory. Set your threshold (e.g. 5) and the alert shows itself only when it is true.
-
-= Free Shipping Progress Bar =
-
-New in 2.1. "You're €12.00 away from free shipping" — with a progress bar that fills live as the cart grows and celebrates when the threshold is reached. The threshold is read automatically from your WooCommerce shipping settings (the lowest minimum order amount among your Free Shipping methods); a manual value can replace it or serve as fallback. If your store has no free-shipping minimum and no manual value, the widget stays hidden rather than inventing a number. Drop it on the cart page, the shop, or any product page.
-
-= Trust & Payment Badges =
-
-Payment marks (Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay) and editable trust items — secure checkout, fast shipping, easy returns — placed exactly where doubt happens: next to the buy button.
-
-= Buy Now Button =
-
-One click adds the product to the cart and lands the shopper directly on the checkout. Optional "empty cart first" mode for single-product funnels, with built-in variation selectors for variable products.
+Watch it in action: https://youtu.be/OZ8IxrjuVtM
 
 = Frequently Bought Together =
 
-New in 2.3. "Complete your order": the companions a shopper is most likely to want with this product, each with a checkbox, a live bundle total and ONE button that adds everything ticked to the cart at once — no page reload. Suggestions come from your own merchandising first: the product's cross-sells, then its up-sells, then the best sellers of its category; or pin your exact list by hand. Variable companions link to their own page instead of pretending to be addable — only products that can really be bought directly are offered with a checkbox.
+"Complete your order": the products a shopper is most likely to want with this one, each with a checkbox, a live bundle total, and ONE button that adds everything ticked to the cart at once. It is the classic marketplace bundle block, built for WooCommerce — and the total updates live as boxes are ticked and unticked.
+
+Main settings: where the suggestions come from — Automatic (the product's cross-sells first, then its up-sells, then the best sellers of its category), a hand-picked manual list, or cross-sells only. Only products that can really be bought directly get a checkbox; variable companions are never added wrongly.
+
+Watch it in action: https://youtu.be/kKsE8NTXAt8
+
+= Sale Countdown Timer =
+
+A sale with no visible deadline is a sale people postpone. This timer counts down to the end of your product's sale — and in Automatic mode there is nothing to set up at all: schedule the sale in WooCommerce and the countdown reads the sale end date by itself, appears when the sale starts and disappears when it ends.
+
+Main settings: four modes — Automatic (your WooCommerce sale dates), Manual (a fixed date you type), Evergreen (a per-visitor timer that restarts for each new visitor, for landing pages and launches) and Shipping deadline ("Order within 04:12:36 — get it by Tuesday", from a daily order cutoff and a delivery offset in working days, skipping the days you never ship).
+
+Watch it in action: https://youtu.be/0DJJpoRBhcI
 
 = Estimated Delivery Date =
 
-New in 2.3. "Order within 04:12:36 — get it by Friday 2 January." The widget computes the promise from your rules: a daily order cutoff, a transit time in working days, and the days you never ship (weekends by default). Past the cutoff, the promise rolls to the next working day and the countdown restarts on its own — no daily edits, no wrong dates. Your store timezone, your locale's date format.
+Shoppers buy more easily when they know when the parcel arrives. This widget turns your shipping rules into a clear promise on the product page: "Order within 41:47:25 — get it between Wednesday 30 December and Friday 1 January." The countdown to your daily cutoff is live; past the cutoff, the promise rolls to the next working day by itself — no daily edits, no wrong dates after a weekend.
+
+Main settings: the daily order cutoff time, the transit time in working days, and the days of the week you never ship (weekends by default). Everything is computed in your store's timezone and shown in your locale's date format.
+
+Watch it in action: https://youtu.be/45y_0A-Rx1s
+
+= Low Stock Alert =
+
+When stock runs low, saying so sells — but only if it is true. This widget shows "Only X left in stock" with a shrinking stock bar, driven by your real WooCommerce inventory. It appears only when the quantity drops below your threshold, and stays hidden while stock is healthy, so it never cries wolf.
+
+Main settings: the low-stock threshold (5 by default) and the alert text.
+
+Watch it in action: https://youtu.be/jxp6-mixTlo
+
+= Free Shipping Progress Bar =
+
+Shoppers spend more when free shipping is within reach — but only if they can see the target. This bar spells it out: "You're 12,53 € away from free shipping", with a progress bar that fills live as the cart grows and celebrates when the threshold is reached. Drop it on the cart page, the shop, or any product page.
+
+Main settings: the threshold is read automatically from your WooCommerce shipping settings (the lowest minimum order amount among your Free Shipping methods); a manual value can replace it or serve as fallback. If your store has no free-shipping minimum and no manual value, the widget stays hidden rather than inventing a number.
+
+Watch it in action: https://youtu.be/8gl40D6ljxI
 
 = Recently Viewed Products =
 
-New in 2.3. The carousel every marketplace trains shoppers to expect: the products THIS visitor already opened, most recent first — image, price and an optional quick add button — so a hesitating shopper finds their way back in one click. The history lives in a cookie in the visitor's own browser; nothing is stored on your server and no account is needed. First-time visitors simply see nothing.
+Every big marketplace trains shoppers to expect this: "the products you looked at". This widget shows each visitor their own history — the products they already opened, most recent first, with image, price and an optional quick add button — so a hesitating shopper finds their way back in one click. The history lives in a cookie in the visitor's own browser (up to 12 products, 30 days); nothing is stored on your server, no account is needed, and first-time visitors simply see nothing.
 
-= Free Elementor product page templates =
+Main settings: carousel or grid layout, how many products to show, and the optional quick add button.
 
-Three ready-made product pages (Essential, Fashion, Flash Sale) built with these widgets, importable in one click from Majestic → Templates. The fastest way to a product page that sells — and the templates are free to share.
+Watch it in action: https://youtu.be/r6kyXxdytxc
 
-= Made to stay light =
+= Trust & Payment Badges =
 
-Widgets load their CSS and JS only on pages that use them. A widget manager lets you switch off anything you do not use. A 4-step setup wizard gets you from activation to a selling product page in about two minutes.
+Right before paying, shoppers hesitate: is this store secure, how fast is delivery, what if it does not fit? This widget puts the answers next to the buy button: trust items you can edit (secure checkout, fast shipping, easy returns) and the payment brands you accept — Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay — drawn as clean badges, with nothing to upload.
 
-= Proof it works — local engagement counters =
+Main settings: which payment marks to show, and the text of each trust item.
 
-Since 2.1, the Majestic dashboard shows this month's views and clicks per widget: a view is counted only when a shopper actually scrolls a widget into view, and clicks are counted on the sticky bar's add-to-cart button and the Buy Now button. The counters live in your own database, are kept for 13 months, and are never transmitted anywhere. Separately — and only if you explicitly opt in on the Majestic dashboard — the plugin can send a small anonymous usage report once a week (see the FAQ below). It is off by default, and opting in is never required to use any widget.
+Watch it in action: https://youtu.be/DvLBINE0U6Y
+
+= Buy Now =
+
+Every extra step between "I want it" and the checkout costs sales. The Buy Now button removes them: one click adds the product to the cart and takes the shopper straight to checkout. It handles variations and quantities like the standard WooCommerce button, and it is made for single-product offers and landing pages.
+
+Main settings: redirect straight to checkout, and an optional "empty the cart first" mode for one-product funnels. Style it like any Elementor button.
+
+Watch it in action: https://youtu.be/Wfd4pEnz2GM
+
+= Also included =
+
+**Free product page templates.** Three ready-made product pages (Essential, Fashion, Flash Sale) built with these widgets, importable in one click from Majestic → Templates — the fastest way to a product page that sells.
+
+**A dashboard that shows the proof.** The Majestic dashboard shows this month's views and clicks per widget: a view is counted only when a shopper actually scrolls a widget into view, and clicks are counted on the sticky bar's and Buy Now's buy actions. The counters live in your own database, are kept for 13 months, and are never transmitted anywhere.
+
+**Made to stay light.** Widgets load their CSS and JS only on pages that use them, the frontend JavaScript is vanilla (no jQuery), and a widget manager lets you switch off anything you do not use.
+
+**Your data stays yours.** Everything above works without sending anything anywhere. Separately — and only if you explicitly opt in on the Majestic dashboard — the plugin can send a small anonymous usage report once a week (see the FAQ). It is off by default, and opting in is never required to use any widget.
 
 == Installation ==
 
@@ -138,11 +174,15 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 4. The Majestic dashboard: store checks, widget states and quick actions.
 5. The 4-step setup wizard.
 6. The widget manager: switch each of the nine conversion widgets on or off.
-7. Frequently Bought Together: tick the companions, watch the bundle total, add everything in one click.
-8. Estimated Delivery Date: "order within 04:12:36 — get it by Friday", computed from your cutoff and transit days.
-9. Recently Viewed Products: the visitor's own product history as a carousel.
+7. Frequently Bought Together on a real product page: both items ticked, the live bundle total (22,48 €) and one button that adds everything at once.
+8. Estimated Delivery Date as a card: "Order within 41:47:25 — get it between Wednesday 30 December and Friday 1 January", computed from the store's cutoff and transit days.
+9. Recently Viewed Products: the visitor's own history with product names and prices — here an iPhone and an Echo Dot they had just opened.
 
 == Changelog ==
+
+= 2.3.2 =
+* Listing refresh only — no code changes. The description is rewritten around the nine widgets: one clear section per widget, in plain language, each with its main settings and a short "Watch it in action" video filmed on a real store.
+* New screenshots for Frequently Bought Together, Estimated Delivery Date and Recently Viewed Products, taken on a live WooCommerce store running the current version.
 
 = 2.3.1 =
 * FIX: Frequently Bought Together — the live bundle total now renders as a formatted WooCommerce price. The JavaScript refresh was writing the price as plain text, so the currency symbol and spacing showed up as raw HTML entities (e.g. "27,48&nbsp;&euro;") as soon as a checkbox changed.
@@ -202,6 +242,9 @@ A Premium add-on is in development (sitewide countdown campaigns, sticky bar on 
 * Initial release of Majestic Cards Addons for Elementor.
 
 == Upgrade Notice ==
+
+= 2.3.2 =
+Listing refresh only: a rewritten description (one section and one short video per widget) and new screenshots for the three newest widgets. No code changes.
 
 = 2.3.1 =
 Fixes the Frequently Bought Together total (it could show raw HTML entities instead of the formatted price), makes Recently Viewed record views even on full-page-cached shops thanks to a browser-side tracker, and gives Estimated Delivery Date its finished card design.
